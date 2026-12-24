@@ -21,11 +21,6 @@ function backToTop() {
     <defs>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
       <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
-      <symbol id="book" viewBox="0 0 36 28">
-        <path
-          d="M18 7c-4-5-10-6-15-3L1.5 23.5c5.9-2.6 11.1-2.4 16.5 1.8 5.2-4.1 10.5-4.5 16.5-1.8L33 4c-5-3-11-2-15 3Zm0 0v18"
-        />
-      </symbol>
       <symbol id="moon" viewBox="0 0 24 24">
         <path d="M10.4 2A10.1 10.1 0 1 0 22 16 10.25 10.25 0 0 1 10.4 2Z" />
       </symbol>
@@ -40,64 +35,51 @@ function backToTop() {
   </svg>
   <div class="page">
     <header class="masthead">
-      <a class="brand" href="/"
-        ><svg aria-hidden="true"><use href="#book" /></svg><span>Anthropic 中文译库</span></a
-      >
+      <a class="brand" href="/"><strong>Anthropic</strong> 中文译库</a>
       <nav aria-label="网站导航">
         <a
-          class="github"
-          href="https://github.com/ShanZJ-gvs/anthropic-zh"
+          class="original"
+          href="https://www.anthropic.com/engineering"
           target="_blank"
           rel="noreferrer"
-          >GitHub <svg aria-hidden="true"><use href="#external" /></svg
+          >原站<svg aria-hidden="true"><use href="#external" /></svg
         ></a>
-        <span class="separator" aria-hidden="true"></span>
-        <button
-          id="theme"
-          :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
-          @click="isDark = !isDark"
-        >
-          <svg class="moon" aria-hidden="true"><use href="#moon" /></svg
-          ><svg class="sun" aria-hidden="true"><use href="#sun" /></svg>
-        </button>
+        <a href="https://github.com/ShanZJ-gvs/anthropic-zh" target="_blank" rel="noreferrer"
+          >GitHub<svg aria-hidden="true"><use href="#external" /></svg
+        ></a>
       </nav>
+      <button
+        id="theme"
+        :aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+        @click="isDark = !isDark"
+      >
+        <svg class="moon" aria-hidden="true"><use href="#moon" /></svg>
+        <svg class="sun" aria-hidden="true"><use href="#sun" /></svg>
+      </button>
     </header>
     <main v-if="page.articles" id="home">
-      <section class="intro">
-        <div class="intro-copy">
-          <h1 tabindex="-1">Anthropic 中文译库</h1>
-          <p>
-            非官方中文译库，收录 Anthropic
-            的工程实践、前沿研究与<span>产品资讯</span>，提供纯中文与中英逐段对照两种版本。
-          </p>
-        </div>
-        <img class="drawing" alt="" width="1774" height="887" src="./book.webp" />
-      </section>
-      <section class="library" aria-labelledby="collection">
-        <div class="section-head">
-          <h2 id="collection">工程实践 <i lang="en">Engineering</i></h2>
-          <a
-            class="source"
-            href="https://www.anthropic.com/engineering"
-            target="_blank"
-            rel="noreferrer"
-            >访问原站 <svg aria-hidden="true"><use href="#external" /></svg
-          ></a>
-        </div>
-        <article class="listing" v-for="item in page.articles" :key="item.slug">
-          <time :datetime="item.date">{{ item.date?.replaceAll('-', '.') }}</time>
-          <h3>
-            <a :href="item.versions[0].href">{{ item.title }}</a>
-            <i v-if="item.english" lang="en">{{ item.english }}</i>
-          </h3>
-          <div class="choices">
-            <a v-for="version in item.versions" :key="version.id" :href="version.href">
-              {{ version.label }} <svg aria-hidden="true"><use href="#arrow" /></svg>
-            </a>
-          </div>
+      <h1 id="collection" tabindex="-1">工程实践</h1>
+      <div class="articles">
+        <article v-for="item in page.articles" :key="item.slug" class="listing">
+          <a :href="item.versions[0].href">
+            <img
+              v-if="item.cover"
+              :src="item.cover"
+              alt=""
+              referrerpolicy="no-referrer"
+              @error="$event.target.hidden = true"
+            />
+            <div>
+              <time v-if="item.date" :datetime="item.date">{{ item.date }}</time>
+              <h2>{{ item.title }}</h2>
+              <span
+                >阅读全文 <svg aria-hidden="true"><use href="#arrow" /></svg
+              ></span>
+            </div>
+          </a>
         </article>
-        <p v-if="!page.articles.length">暂无译文</p>
-      </section>
+      </div>
+      <p v-if="!page.articles.length">暂无译文</p>
     </main>
     <Reader v-else-if="page.article" :key="page.relativePath" />
     <main v-else-if="page.isNotFound" class="missing">
@@ -107,7 +89,7 @@ function backToTop() {
     <main v-else><Content /></main>
     <footer>
       <span>非官方译文，原文版权归 Anthropic 所有。</span>
-      <button id="top" @click="backToTop">
+      <button v-if="page.article || page.articles?.length > 3" id="top" @click="backToTop">
         返回顶部 <svg aria-hidden="true"><use href="#arrow" /></svg>
       </button>
     </footer>

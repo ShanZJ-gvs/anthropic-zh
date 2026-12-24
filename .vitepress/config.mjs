@@ -7,6 +7,12 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const editions = ['zh', 'bilingual']
 const articlePath = /^engineering\/([a-z0-9-]+)\/(zh|bilingual)\.md$/
 
+// 对应原站工程文章的封面。无封面的译文直接显示标题，无需联网构建。
+const covers = {
+  'demystifying-evals-for-ai-agents':
+    'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
+}
+
 // 文章以正式译文为准，不依赖 README 表格的列顺序或链接文字。
 function collectArticles() {
   const folder = join(root, 'engineering')
@@ -31,7 +37,15 @@ function collectArticles() {
       label: id === 'zh' ? '中文版' : '中英对照',
       href: '/' + prefix + id,
     }))
-    articles.push({ slug: dir.name, title, english, date, source, versions })
+    articles.push({
+      slug: dir.name,
+      title,
+      english,
+      date,
+      source,
+      versions,
+      cover: covers[dir.name],
+    })
   }
   return articles.sort(
     (a, b) => (b.date || '').localeCompare(a.date || '') || a.slug.localeCompare(b.slug),
@@ -42,12 +56,11 @@ const articles = collectArticles()
 
 export default defineConfig({
   title: 'Anthropic 中文译库',
-  description:
-    '非官方中文译库，收录 Anthropic 的工程实践、前沿研究与产品资讯，提供纯中文与中英逐段对照两种版本。',
+  description: 'Anthropic 工程文章的非官方中文译库。',
   lang: 'zh-CN',
   cleanUrls: true,
   appearance: { initialValue: 'light' },
-  scrollOffset: 100,
+  scrollOffset: 72,
   // 兼容 Cloudflare 已配置的 cp README.md index.md，也可以直接构建。
   rewrites: existsSync(join(root, 'index.md')) ? {} : { 'README.md': 'index.md' },
   srcExclude: ['**/.*/*', '**/.*/**', 'AGENTS.md', 'CLAUDE.md'],

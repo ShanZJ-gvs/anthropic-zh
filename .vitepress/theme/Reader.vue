@@ -3,6 +3,9 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useData } from 'vitepress'
 
 const { page, site } = useData()
+const alternate = computed(() =>
+  page.value.article.versions.find((v) => v.id !== page.value.edition),
+)
 const active = ref('')
 const menu = ref()
 const selected = computed(() => active.value || page.value.headers[0]?.slug)
@@ -37,17 +40,15 @@ onUnmounted(() => {
 
 <template>
   <main id="reading">
-    <a class="back" href="/"
-      ><svg aria-hidden="true"><use href="#arrow" /></svg>返回译库</a
-    >
     <h1>{{ page.article.title }}</h1>
-    <i v-if="page.article.english" class="subtitle" lang="en">{{ page.article.english }}</i>
+    <i v-if="page.edition === 'bilingual' && page.article.english" class="subtitle" lang="en">{{
+      page.article.english
+    }}</i>
     <div class="byline">
       <div class="credit">
         Anthropic Engineering
         <template v-if="page.article.date">
-          <span>·</span
-          ><time :datetime="page.article.date">{{ page.article.date.replaceAll('-', '.') }}</time>
+          <span>·</span><time :datetime="page.article.date">{{ page.article.date }}</time>
         </template>
         <template v-if="page.article.source">
           <span>·</span>
@@ -57,13 +58,9 @@ onUnmounted(() => {
         </template>
       </div>
       <nav class="versions" aria-label="阅读版本">
-        <a
-          v-for="version in page.article.versions"
-          :key="version.id"
-          :href="version.href + (active ? '#' + active : '')"
-          :aria-current="page.edition === version.id ? 'page' : undefined"
-          >{{ version.label }}</a
-        >
+        <a v-if="alternate" :href="alternate.href + (active ? '#' + active : '')">{{
+          alternate.label
+        }}</a>
         <details
           v-if="page.headers.length"
           class="compact"
@@ -87,7 +84,7 @@ onUnmounted(() => {
       </nav>
     </div>
     <div class="columns">
-      <article id="prose"><Content /></article>
+      <article id="prose" :class="page.edition"><Content /></article>
       <aside v-if="page.headers.length" aria-label="章节导航">
         <h2>文章目录</h2>
         <nav class="links">
