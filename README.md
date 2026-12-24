@@ -1,2 +1,11 @@
 # anthropic-zh
-Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，涵盖工程实践、前沿研究与产品资讯，附统一技术术语表。
+
+Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，涵盖工程实践、前沿研究与产品资讯。
+
+[Anthropic Engineering 原站](https://www.anthropic.com/engineering)
+
+## Engineering
+
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |
+| 2026-01-09 | 深入理解 AI Agent 评测 | [中文版](engineering/demystifying-evals-for-ai-agents/zh.md) | [双语版](engineering/demystifying-evals-for-ai-agents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) |
