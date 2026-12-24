@@ -1,0 +1,83 @@
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vitepress'
+
+const root = fileURLToPath(new URL('../', import.meta.url))
+const editions = ['zh', 'bilingual']
+const articlePath = /^engineering\/([a-z0-9-]+)\/(zh|bilingual)\.md$/
+
+// 文章以正式译文为准，不依赖 README 表格的列顺序或链接文字。
+function collectArticles() {
+  const folder = join(root, 'engineering')
+  if (!existsSync(folder)) return []
+  const articles = []
+  for (const dir of readdirSync(folder, { withFileTypes: true })) {
+    if (!dir.isDirectory() || !/^[a-z0-9-]+$/.test(dir.name)) continue
+    const prefix = 'engineering/' + dir.name + '/'
+    const files = {}
+    for (const edition of editions) {
+      const path = join(root, prefix + edition + '.md')
+      if (existsSync(path)) files[edition] = readFileSync(path, 'utf8')
+    }
+    const text = files.zh || files.bilingual
+    if (!text) continue
+    const title = text.match(/^#\s+(.+)$/m)?.[1]?.trim() || dir.name
+    const english = files.bilingual?.match(/^# [^\n]+\s*\n> ([^\n]+)/)?.[1]?.trim()
+    const date = text.match(/^Anthropic[^\n]*?(\d{4}-\d{2}-\d{2})/m)?.[1]
+    const source = text.match(/\[英文原文\]\((https?:\/\/[^)]+)\)/)?.[1]
+    const versions = Object.keys(files).map((id) => ({
+      id,
+      label: id === 'zh' ? '中文版' : '中英对照',
+      href: '/' + prefix + id,
+    }))
+    articles.push({ slug: dir.name, title, english, date, source, versions })
+  }
+  return articles.sort(
+    (a, b) => (b.date || '').localeCompare(a.date || '') || a.slug.localeCompare(b.slug),
+  )
+}
+
+const articles = collectArticles()
+
+export default defineConfig({
+  title: 'Anthropic 中文译库',
+  description:
+    '非官方中文译库，收录 Anthropic 的工程实践、前沿研究与产品资讯，提供纯中文与中英逐段对照两种版本。',
+  lang: 'zh-CN',
+  cleanUrls: true,
+  appearance: { initialValue: 'light' },
+  scrollOffset: 100,
+  // 兼容 Cloudflare 已配置的 cp README.md index.md，也可以直接构建。
+  rewrites: existsSync(join(root, 'index.md')) ? {} : { 'README.md': 'index.md' },
+  srcExclude: ['**/.*/*', '**/.*/**', 'AGENTS.md', 'CLAUDE.md'],
+  markdown: {
+    headers: { level: [2] },
+    anchor: { permalink: false },
+    image: { lazyLoading: true },
+    config(md) {
+      md.core.ruler.before('block', 'translation-header', (state) => {
+        if (!articlePath.test(state.env.relativePath)) return
+        // 网页中的标题、来源和版本导航由阅读页统一渲染，保留 GitHub 原文。
+        const separator = state.src.indexOf('\n---\n')
+        if (separator > 0 && state.src.slice(0, separator).includes('[返回译库]')) {
+          state.src = state.src.slice(separator + 5)
+        }
+      })
+      md.renderer.rules.table_open = () => '<div class="wide" tabindex="0"><table>'
+      md.renderer.rules.table_close = () => '</table></div>'
+    },
+  },
+  transformPageData(page) {
+    if (['index.md', 'README.md'].includes(page.relativePath)) {
+      return { title: 'Anthropic 中文译库', titleTemplate: false, articles }
+    }
+    const match = articlePath.exec(page.relativePath)
+    if (!match) return
+    const article = articles.find((item) => item.slug === match[1])
+    if (!article) return
+    const edition = match[2]
+    const version = article.versions.find((item) => item.id === edition)
+    return { title: article.title + ' · ' + version.label, article, edition }
+  },
+})
