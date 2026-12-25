@@ -9,6 +9,12 @@ const articlePath = /^engineering\/([a-z0-9-]+)\/(zh|bilingual)\.md$/
 
 // 对应原站工程文章的封面。无封面的译文直接显示标题，无需联网构建。
 const covers = {
+  'migrating-api-to-rust':
+    'https://assets.claude.com/faac348155bf01d5c59ab38cbd05294eb2fa8197.jpg?w=1280&q=70&fm=webp&fit=max',
+  'building-strong-safety-evaluations':
+    'https://assets.claude.com/04a298be2efa241bd5a4a810b97c62bb8ef257dc.jpg?w=1280&q=70&fm=webp&fit=max',
+  'components-of-agent-memory':
+    'https://assets.claude.com/500bd9f7e6324d1a64ffed23b02919b660f4a943.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
