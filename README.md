@@ -34,3 +34,4 @@ Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，�
 | 2025-06-18 | 通过可信虚拟机实现机密推理 | [中文版](engineering/confidential-inference-trusted-vms/zh.md) | [双语版](engineering/confidential-inference-trusted-vms/bilingual.md) | [Anthropic](https://www.anthropic.com/research/confidential-inference-trusted-vms) |
 | 2025-06-13 | 我们如何构建多 Agent 研究系统 | [中文版](engineering/multi-agent-research-system/zh.md) | [双语版](engineering/multi-agent-research-system/bilingual.md) | [Anthropic](https://www.anthropic.com/research/multi-agent-research-system) |
 | 2025-04-18 | Claude Code：Agent 式编程的最佳实践 | [中文版](engineering/claude-code-best-practices/zh.md) | [双语版](engineering/claude-code-best-practices/bilingual.md) | [Anthropic](https://www.anthropic.com/research/claude-code-best-practices) |
+| 2025-03-20 | 「think」工具：让 Claude 在复杂工具使用场景中停下来思考 | [中文版](engineering/claude-think-tool/zh.md) | [双语版](engineering/claude-think-tool/bilingual.md) | [Anthropic](https://www.anthropic.com/research/claude-think-tool) |

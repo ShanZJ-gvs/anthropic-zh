@@ -59,6 +59,8 @@ const covers = {
     'https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg?w=1280&q=70&fm=webp&fit=max',
   'claude-code-best-practices':
     'https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg?w=1280&q=70&fm=webp&fit=max',
+  'claude-think-tool':
+    'https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
