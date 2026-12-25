@@ -32,3 +32,4 @@ Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，�
 | 2025-09-11 | 为 Agent 编写有效工具——借助 Agent | [中文版](engineering/writing-tools-for-agents/zh.md) | [双语版](engineering/writing-tools-for-agents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/writing-tools-for-agents) |
 | 2025-06-26 | Desktop 扩展：为 Claude Desktop 一键安装 MCP 服务器 | [中文版](engineering/desktop-extensions/zh.md) | [双语版](engineering/desktop-extensions/bilingual.md) | [Anthropic](https://www.anthropic.com/research/desktop-extensions) |
 | 2025-06-18 | 通过可信虚拟机实现机密推理 | [中文版](engineering/confidential-inference-trusted-vms/zh.md) | [双语版](engineering/confidential-inference-trusted-vms/bilingual.md) | [Anthropic](https://www.anthropic.com/research/confidential-inference-trusted-vms) |
+| 2025-06-13 | 我们如何构建多 Agent 研究系统 | [中文版](engineering/multi-agent-research-system/zh.md) | [双语版](engineering/multi-agent-research-system/bilingual.md) | [Anthropic](https://www.anthropic.com/research/multi-agent-research-system) |
