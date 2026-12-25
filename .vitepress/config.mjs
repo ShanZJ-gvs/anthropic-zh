@@ -43,6 +43,8 @@ const covers = {
     'https://assets.claude.com/08e48f43733d11682d390dd6f87dd17815c365c6.jpg?w=1280&q=70&fm=webp&fit=max',
   'claude-code-sandboxing':
     'https://assets.claude.com/843452e83295c7d3354a2cd42054ded486b32995.jpg?w=1280&q=70&fm=webp&fit=max',
+  'equipping-agents-for-the-real-world-with-agent-skills':
+    'https://assets.claude.com/ca54bc6d9760e7393531d68a359d570eae936258.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
