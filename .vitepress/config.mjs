@@ -5,7 +5,7 @@ import { defineConfig } from 'vitepress'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const editions = ['zh', 'bilingual']
-const articlePath = /^engineering\/([a-z0-9-]+)\/(zh|bilingual)\.md$/
+const articlePath = /^engineering\/([A-Za-z0-9-]+)\/(zh|bilingual)\.md$/
 
 // 对应原站工程文章的封面。无封面的译文直接显示标题，无需联网构建。
 const covers = {
@@ -33,6 +33,8 @@ const covers = {
     'https://assets.claude.com/8f13358a14aecea31d91ea5b85d80030091df0f8.jpg?w=1280&q=70&fm=webp&fit=max',
   'infrastructure-noise':
     'https://assets.claude.com/c92904f077f752dc4a5d970e683892a5bf8ce262.jpg?w=1280&q=70&fm=webp&fit=max',
+  'AI-resistant-technical-evaluations':
+    'https://assets.claude.com/b743f1038afc4f172f22f3b5f425bc747e09dbca.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
@@ -43,7 +45,7 @@ function collectArticles() {
   if (!existsSync(folder)) return []
   const articles = []
   for (const dir of readdirSync(folder, { withFileTypes: true })) {
-    if (!dir.isDirectory() || !/^[a-z0-9-]+$/.test(dir.name)) continue
+    if (!dir.isDirectory() || !/^[A-Za-z0-9-]+$/.test(dir.name)) continue
     const prefix = 'engineering/' + dir.name + '/'
     const files = {}
     for (const edition of editions) {
