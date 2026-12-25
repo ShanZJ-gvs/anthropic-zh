@@ -21,6 +21,12 @@ const covers = {
     'https://assets.claude.com/b6eb843219862250bc1194cb0b369ff2966d5a7b.jpg?w=1280&q=70&fm=webp&fit=max',
   'april-23-postmortem':
     'https://assets.claude.com/4e7e871bd12a301c8b287e70adaf18a08fa116b1.jpg?w=1280&q=70&fm=webp&fit=max',
+  'managed-agents':
+    'https://assets.claude.com/bc042c54afc1c90f628bb3a7e65df06e108fa7db.jpg?w=1280&q=70&fm=webp&fit=max',
+  'claude-code-auto-mode':
+    'https://assets.claude.com/9df3374050aca30df3c9807c1a2aa06a3268cedc.jpg?w=1280&q=70&fm=webp&fit=max',
+  'harness-design-long-running-apps':
+    'https://assets.claude.com/73495421fe8ab222bf855648fcff78749ac27cc7.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
