@@ -36,3 +36,4 @@ Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，�
 | 2025-04-18 | Claude Code：Agent 式编程的最佳实践 | [中文版](engineering/claude-code-best-practices/zh.md) | [双语版](engineering/claude-code-best-practices/bilingual.md) | [Anthropic](https://www.anthropic.com/research/claude-code-best-practices) |
 | 2025-03-20 | 「think」工具：让 Claude 在复杂工具使用场景中停下来思考 | [中文版](engineering/claude-think-tool/zh.md) | [双语版](engineering/claude-think-tool/bilingual.md) | [Anthropic](https://www.anthropic.com/research/claude-think-tool) |
 | 2025-01-06 | 用 Claude 3.5 Sonnet 提升 SWE-bench Verified 的成绩上限 | [中文版](engineering/swe-bench-sonnet/zh.md) | [双语版](engineering/swe-bench-sonnet/bilingual.md) | [Anthropic](https://www.anthropic.com/research/swe-bench-sonnet) |
+| 2024-12-19 | 构建有效的 Agent | [中文版](engineering/building-effective-agents/zh.md) | [双语版](engineering/building-effective-agents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/building-effective-agents) |
