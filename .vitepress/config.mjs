@@ -37,6 +37,8 @@ const covers = {
     'https://assets.claude.com/b743f1038afc4f172f22f3b5f425bc747e09dbca.jpg?w=1280&q=70&fm=webp&fit=max',
   'effective-harnesses-for-long-running-agents':
     'https://assets.claude.com/abd0fc76a8a94e730cc46b07b85c1db1a1ff6704.jpg?w=1280&q=70&fm=webp&fit=max',
+  'advanced-tool-use':
+    'https://assets.claude.com/77c07ac7247022a815196450f9a4b22a90f8f558.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
