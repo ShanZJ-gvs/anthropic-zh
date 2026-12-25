@@ -29,6 +29,8 @@ const covers = {
     'https://assets.claude.com/73495421fe8ab222bf855648fcff78749ac27cc7.jpg?w=1280&q=70&fm=webp&fit=max',
   'eval-awareness-browsecomp':
     'https://assets.claude.com/43558aee5c71627c1ce7c485e93a5f8cb1baf43f.jpg?w=1280&q=70&fm=webp&fit=max',
+  'building-c-compiler':
+    'https://assets.claude.com/8f13358a14aecea31d91ea5b85d80030091df0f8.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
