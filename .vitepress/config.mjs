@@ -49,6 +49,8 @@ const covers = {
     'https://assets.claude.com/f30ee982765baffdf3c90058e6e9bafe9f1e5542.jpg?w=1280&q=70&fm=webp&fit=max',
   'a-postmortem-of-three-recent-issues':
     'https://assets.claude.com/2575b9a988a9f79a6039d6b5063944cfa1c957c3.jpg?w=1280&q=70&fm=webp&fit=max',
+  'writing-tools-for-agents':
+    'https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
