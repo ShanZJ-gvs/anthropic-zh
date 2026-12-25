@@ -31,6 +31,8 @@ const covers = {
     'https://assets.claude.com/43558aee5c71627c1ce7c485e93a5f8cb1baf43f.jpg?w=1280&q=70&fm=webp&fit=max',
   'building-c-compiler':
     'https://assets.claude.com/8f13358a14aecea31d91ea5b85d80030091df0f8.jpg?w=1280&q=70&fm=webp&fit=max',
+  'infrastructure-noise':
+    'https://assets.claude.com/c92904f077f752dc4a5d970e683892a5bf8ce262.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
