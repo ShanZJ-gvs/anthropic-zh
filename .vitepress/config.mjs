@@ -65,6 +65,8 @@ const covers = {
     'https://assets.claude.com/0c51189956cc37d10a212ef25a85f284ba188753.jpg?w=1280&q=70&fm=webp&fit=max',
   'building-effective-agents':
     'https://assets.claude.com/5737fca1f63a2f45037da17ef48222174aa45b45.jpg?w=1280&q=70&fm=webp&fit=max',
+  'contextual-retrieval':
+    'https://assets.claude.com/abd20aaef8320bf91c2fe70f0056d4d20309e7ea.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
