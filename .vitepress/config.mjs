@@ -15,6 +15,12 @@ const covers = {
     'https://assets.claude.com/04a298be2efa241bd5a4a810b97c62bb8ef257dc.jpg?w=1280&q=70&fm=webp&fit=max',
   'components-of-agent-memory':
     'https://assets.claude.com/500bd9f7e6324d1a64ffed23b02919b660f4a943.jpg?w=1280&q=70&fm=webp&fit=max',
+  'redesigning-source-control':
+    'https://assets.claude.com/2dcf36ee05c3cd100bad233283848ccc23aa9e64.jpg?w=1280&q=70&fm=webp&fit=max',
+  'how-we-contain-claude':
+    'https://assets.claude.com/b6eb843219862250bc1194cb0b369ff2966d5a7b.jpg?w=1280&q=70&fm=webp&fit=max',
+  'april-23-postmortem':
+    'https://assets.claude.com/4e7e871bd12a301c8b287e70adaf18a08fa116b1.jpg?w=1280&q=70&fm=webp&fit=max',
   'demystifying-evals-for-ai-agents':
     'https://assets.claude.com/dda2a21f9030a761c6057c106f195ae377014bdb.jpg?w=1280&q=70&fm=webp&fit=max',
 }
