@@ -1,8 +1,37 @@
 <script setup>
 import { useData } from 'vitepress'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import Reader from './Reader.vue'
 
 const { page, isDark } = useData()
+const selected = ref('engineering')
+const categories = computed(() => (page.value.categories || []).map(category => ({
+  ...category,
+  english: category.label.split(' · ')[0],
+  chinese: category.label.split(' · ')[1],
+  count: (page.value.articles || []).filter(article => article.category === category.id).length,
+})))
+const activeCategory = computed(() => categories.value.find(category => category.id === selected.value) || categories.value[0])
+const visibleArticles = computed(() => (page.value.articles || []).filter(article => article.category === activeCategory.value?.id))
+
+function syncCategory() {
+  if (typeof window === 'undefined' || !page.value.articles) return
+  const id = window.location.hash.slice(1)
+  selected.value = categories.value.some(category => category.id === id) ? id : 'engineering'
+}
+
+function selectCategory(id) {
+  selected.value = id
+  window.history.replaceState(window.history.state, '', '#' + id)
+  window.scrollTo({ top: 0, behavior: 'instant' })
+}
+
+onMounted(() => {
+  syncCategory()
+  window.addEventListener('hashchange', syncCategory)
+})
+onUnmounted(() => window.removeEventListener('hashchange', syncCategory))
+watch(() => page.value.relativePath, syncCategory)
 
 function backToTop() {
   window.scrollTo({
@@ -58,32 +87,59 @@ function backToTop() {
       </button>
     </header>
     <main v-if="page.articles" id="home">
-      <h1 id="collection" tabindex="-1">研究文章</h1>
-      <p>非官方学习项目，原文版权归相应权利人所有。如有侵权，请通过 GitHub Issues 联系维护者，我们将立即移除相关内容。</p>
-      <section v-for="category in page.categories" :key="category.id" :id="category.id">
-        <h2>{{ category.label }}</h2>
-        <div class="articles">
-        <article v-for="item in page.articles.filter(a => a.category === category.id)" :key="item.slug" class="listing">
-          <a :href="item.versions[0].href">
-            <img
-              v-if="item.cover"
-              :src="item.cover"
-              alt=""
-              referrerpolicy="no-referrer"
-              @error="$event.target.hidden = true"
-            />
-            <div>
-              <time v-if="item.date" :datetime="item.date">{{ item.date }}</time>
-              <h2>{{ item.title }}</h2>
-              <span
-                >{{ item.versions[0].id === 'summary' ? '阅读摘要' : '阅读全文' }} <svg aria-hidden="true"><use href="#arrow" /></svg
-              ></span>
-            </div>
-          </a>
-        </article>
-        </div>
-        <p v-if="!page.articles.some(a => a.category === category.id)">暂无收录</p>
-      </section>
+      <div class="catalog-layout">
+        <nav class="category-nav" aria-label="研究栏目">
+          <p class="nav-heading">研究栏目</p>
+          <div class="category-links">
+            <a
+              v-for="category in categories"
+              :key="category.id"
+              :href="'#' + category.id"
+              :aria-current="activeCategory?.id === category.id ? 'page' : undefined"
+              @click.prevent="selectCategory(category.id)"
+            >
+              <div>
+                <strong>{{ category.english }}</strong>
+                <small>{{ category.chinese }}</small>
+              </div>
+              <span class="category-count">{{ category.count }}</span>
+            </a>
+          </div>
+        </nav>
+        <section v-if="activeCategory" class="catalog-content" aria-labelledby="collection">
+          <div class="catalog-header">
+            <p class="catalog-eyebrow">{{ activeCategory.english }} <span>· {{ visibleArticles.length }} 篇</span></p>
+            <h1 id="collection" tabindex="-1">{{ activeCategory.chinese }}</h1>
+            <p class="catalog-notice">非官方学习项目，原文版权归相应权利人所有。如有侵权，请通过
+              <a href="https://github.com/ShanZJ-gvs/anthropic-zh/issues">GitHub Issues</a>
+              联系维护者，我们将立即移除相关内容。</p>
+          </div>
+          <div v-if="visibleArticles.length" class="articles">
+            <article v-for="item in visibleArticles" :key="item.slug" class="listing">
+              <a :href="item.versions[0].href">
+                <img
+                  v-if="item.cover"
+                  :src="item.cover"
+                  alt=""
+                  referrerpolicy="no-referrer"
+                  @error="$event.target.hidden = true"
+                />
+                <div>
+                  <time v-if="item.date" :datetime="item.date">{{ item.date }}</time>
+                  <h2>{{ item.title }}</h2>
+                  <span>{{ item.versions[0].id === 'summary' ? '阅读摘要' : '阅读全文' }}
+                    <svg aria-hidden="true"><use href="#arrow" /></svg>
+                  </span>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div v-else class="catalog-empty">
+            <strong>暂无收录</strong>
+            <p>后续新增文章会自动显示在这里。</p>
+          </div>
+        </section>
+      </div>
     </main>
     <Reader v-else-if="page.article" :key="page.relativePath" />
     <main v-else-if="page.isNotFound" class="missing">
