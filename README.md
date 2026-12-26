@@ -73,6 +73,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2026-02-25 | 我们关于 Claude Opus 3 模型弃用承诺的更新 | [中文版](alignment/deprecation-updates-opus-3/zh.md) | [双语版](alignment/deprecation-updates-opus-3/bilingual.md) | [Anthropic](https://www.anthropic.com/research/deprecation-updates-opus-3) |
 | 2026-02-23 | 人格选择模型 | [中文版](alignment/persona-selection-model/zh.md) | [双语版](alignment/persona-selection-model/bilingual.md) | [Anthropic](https://www.anthropic.com/research/persona-selection-model) |
 | 2026-01-29 | AI 辅助如何影响编程技能的形成 | [中文版](alignment/AI-assistance-coding-skills/zh.md) | [双语版](alignment/AI-assistance-coding-skills/bilingual.md) | [Anthropic](https://www.anthropic.com/research/AI-assistance-coding-skills) |
+| 2026-01-28 | 真实世界 AI 使用中的失能模式 | [中文版](alignment/disempowerment-patterns/zh.md) | [双语版](alignment/disempowerment-patterns/bilingual.md) | [Anthropic](https://www.anthropic.com/research/disempowerment-patterns) |
 
 ## Science
 
