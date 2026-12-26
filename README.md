@@ -71,6 +71,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2026-05-07 | 捐赠我们的开源对齐工具 | [中文版](alignment/donating-open-source-petri/zh.md) | [双语版](alignment/donating-open-source-petri/bilingual.md) | [Anthropic](https://www.anthropic.com/research/donating-open-source-petri) |
 | 2026-04-14 | 自动化对齐研究者：用大语言模型扩展可扩展监督 | [中文版](alignment/automated-alignment-researchers/zh.md) | [双语版](alignment/automated-alignment-researchers/bilingual.md) | [Anthropic](https://www.anthropic.com/research/automated-alignment-researchers) |
 | 2026-02-25 | 我们关于 Claude Opus 3 模型弃用承诺的更新 | [中文版](alignment/deprecation-updates-opus-3/zh.md) | [双语版](alignment/deprecation-updates-opus-3/bilingual.md) | [Anthropic](https://www.anthropic.com/research/deprecation-updates-opus-3) |
+| 2026-02-23 | 人格选择模型 | [中文版](alignment/persona-selection-model/zh.md) | [双语版](alignment/persona-selection-model/bilingual.md) | [Anthropic](https://www.anthropic.com/research/persona-selection-model) |
 
 ## Science
 
