@@ -60,6 +60,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 
 | 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
 | --- | --- | :---: | :---: | :---: |
+| 2026-12-21 | 分享我们当前对齐 Claude 的做法 | [中文版](alignment/aligning-claude/zh.md) | [双语版](alignment/aligning-claude/bilingual.md) | [Anthropic](https://www.anthropic.com/research/aligning-claude) |
 
 ## Science
 
