@@ -1,6 +1,6 @@
 ---
 name: anthropic-translate
-description: 仅在 anthropic-zh 译库内按 Engineering、Alignment、Science、Economics 栏目完成 Anthropic 文章全文双版翻译。用户只发 Anthropic 栏目或工程文章链接、选择待译编号、要求列未译文章、重新翻译或按词库校对时使用。按内置词库保留专名和技术词，输出纯中文及上中下英的 Markdown。只问链接内容时按问题回答。
+description: 仅在 anthropic-zh 译库内按 Engineering、Alignment、Science、Economics、Frontier Red Team、Interpretability、Societal Impacts 七个栏目完成 Anthropic 文章全文双版翻译。用户只发 Anthropic 栏目或工程文章链接、选择待译编号、要求列未译文章、重新翻译或按词库校对时使用。按内置词库保留专名和技术词，输出纯中文及上中下英的 Markdown。只问链接内容时按问题回答。
 ---
 
 # Anthropic 研究文章全文翻译
@@ -17,7 +17,7 @@ T="$S/scripts/translate.py"
 python3 -B "$T" list
 ```
 
-- 每次运行先更新译库到最新 main。默认 `list` 按 Engineering → Alignment → Science → Economics 优先级输出候选；可用 `list --category alignment` 等指定栏目。官网 Research 总目录只扫描这四个栏目。按原文 URL/slug 全库去重（不区分大小写），保留原有目录与手工编辑。候选清单仅包含尚未完成的双版全文；目录请求失败不可视为没有候选。
+- 每次运行先更新译库到最新 main。默认 `list` 按 Engineering → Alignment → Science → Economics → Frontier Red Team → Interpretability → Societal Impacts 优先级输出候选；可用 `list --category alignment` 等指定栏目。官网 Research 总目录扫描全部七个官方研究栏目。按原文 URL/slug 全库去重（不区分大小写），保留原有目录与手工编辑。候选清单仅包含尚未完成的双版全文；目录请求失败不可视为没有候选。
 - 用户发栏目链接时运行该栏目清单。用户发单篇链接或选编号时按实际官网团队分类，不按 URL 中的 research/engineering 猜测；多栏目文章只收录一次，优先沿用已有目录，否则按上述优先级。
 - **只做全文翻译，不生成原创摘要，不把摘要计为译文。** 每篇完整保留原文的段落、图注、表格、代码和术语，输出纯中文与逐段中英对照。
 - 使用 `python3 -B "$T" prepare '完整链接或编号'` 准备全文，读取返回的工作目录作为 `W`；原文不变复用草稿，原文改版分开保存。已有完整双版且未要求更新，直接给出链接。
@@ -62,6 +62,6 @@ python3 -B "$T" render "$W"
 ```
 
 - 根据提示按 ID 抽查数字、专名、表格和上下文。需要修订的段落交给原译者。确认通过后再排版，避免在主会话重复加载全文。
-- 正常输出 `<栏目>/<slug>/zh.md` 与 `bilingual.md`，其中栏目为 engineering、alignment、science、economics。中文段落在上、对应英文在下。代码和图片各展示一次。已有译文内容不同时脚本只生成 `$W/preview/`，先比较差异，按用户的更新要求合并，保留手工修订。预览文件不能当成正式产出。
+- 正常输出 `<栏目>/<slug>/zh.md` 与 `bilingual.md`，其中栏目为 engineering、alignment、science、economics、frontier-red-team、interpretability、societal-impacts。中文段落在上、对应英文在下。代码和图片各展示一次。已有译文内容不同时脚本只生成 `$W/preview/`，先比较差异，按用户的更新要求合并，保留手工修订。预览文件不能当成正式产出。
 - 核对两版互链和原文链接。对完成的正式文章，在根目录 README.md 的对应栏目索引添加或更新一行，含日期、中文标题、纯中文、中英对照、英文原文，按日期倒序，避免重复。保留已有简介和其他手工编辑。公开文档不链接本地词库。
 - 交付时列出两版路径、词库改动和未决问题。仅在用户明确要求时提交、推送或发布；每轮只收录一篇，推送前重新同步 main 并全库复查，禁止强推。`.agents/` 与 `.translation-work/` 为本地文件，不能作为译文提交。

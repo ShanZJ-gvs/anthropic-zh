@@ -9,10 +9,13 @@ const categories = [
   { id: 'alignment', label: 'Alignment · AI 对齐与安全' },
   { id: 'science', label: 'Science · 科学研究' },
   { id: 'economics', label: 'Economics · 经济研究' },
+  { id: 'frontier-red-team', label: 'Frontier Red Team · 前沿安全测试' },
+  { id: 'interpretability', label: 'Interpretability · 模型可解释性' },
+  { id: 'societal-impacts', label: 'Societal Impacts · 社会影响' },
 ]
 const editions = ['zh', 'bilingual']
 const editionLabels = { zh: '中文版', bilingual: '中英对照' }
-const articlePath = /^(engineering|alignment|science|economics)\/([A-Za-z0-9_-]+)\/(zh|bilingual)\.md$/
+const articlePath = /^(engineering|alignment|science|economics|frontier-red-team|interpretability|societal-impacts)\/([A-Za-z0-9_-]+)\/(zh|bilingual)\.md$/
 
 // 对应原站工程文章的封面。无封面的译文直接显示标题，无需联网构建。
 const covers = {

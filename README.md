@@ -9,7 +9,7 @@ Anthropic 非官方中文译库，按官网研究栏目分类收录，提供纯�
 >
 > This is an unofficial, non-commercial educational project, not affiliated with Anthropic. Original content belongs to its respective copyright holders. If you believe any content infringes your rights, please open a GitHub issue and we will promptly remove it.
 
-[Anthropic Research 原站](https://www.anthropic.com/research) · [Engineering](https://www.anthropic.com/engineering) · [Alignment](https://www.anthropic.com/research/team/alignment) · [Science](https://www.anthropic.com/science) · [Economics](https://www.anthropic.com/research/team/economics)
+[Anthropic Research 原站](https://www.anthropic.com/research) · [Engineering](https://www.anthropic.com/engineering) · [Alignment](https://www.anthropic.com/research/team/alignment) · [Science](https://www.anthropic.com/science) · [Economics](https://www.anthropic.com/research/team/economics) · [Frontier Red Team](https://www.anthropic.com/research/team/frontier-red-team) · [Interpretability](https://www.anthropic.com/research/team/interpretability) · [Societal Impacts](https://www.anthropic.com/research/team/societal-impacts)
 
 ## 翻译工作流
 
@@ -68,6 +68,21 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | --- | --- | :---: | :---: | :---: |
 
 ## Economics
+
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |
+
+## Frontier Red Team
+
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |
+
+## Interpretability
+
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |
+
+## Societal Impacts
 
 | 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
 | --- | --- | :---: | :---: | :---: |

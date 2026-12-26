@@ -14,6 +14,13 @@ class Categories(unittest.TestCase):
     def test_category_url(self):
         self.assertEqual(source.page_url("https://www.anthropic.com/research/team/alignment"), source.SITE + "/research/team/alignment")
         self.assertEqual(source.page_url("https://www.anthropic.com/science"), source.SITE + "/science")
+    def test_all_seven_official_research_teams(self):
+        self.assertEqual(set(source.CATEGORIES), {"engineering", "alignment", "science", "economics",
+                                                 "frontier-red-team", "interpretability", "societal-impacts"})
+        for slug, title in (("frontier-red-team","Frontier Red Team"),("interpretability","Interpretability"),("societal-impacts","Societal Impacts")):
+            url = source.SITE + "/research/team/" + slug
+            self.assertEqual(source.page_url(url), url)
+            self.assertEqual(source.team_category([{"title":title}]), slug)
     def test_catalog_reads_selected_team(self):
         page = {"posts": [{"slug": {"current": "demo"}, "publishedOn": "2026-01-01", "title": "Demo"}], "hasNextPage": False}
         data = '"articleCount":1,"initialPage":' + json.dumps(page)

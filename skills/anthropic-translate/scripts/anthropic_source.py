@@ -9,14 +9,15 @@ from urllib.parse import urljoin, urlsplit
 SITE = "https://www.anthropic.com"
 FEED = SITE + "/engineering"
 SLUG = r"[A-Za-z0-9][A-Za-z0-9_-]*"
-CATEGORIES = ("engineering", "alignment", "science", "economics")
+CATEGORIES = ("engineering", "alignment", "science", "economics",
+              "frontier-red-team", "interpretability", "societal-impacts")
 FEEDS = {c: SITE + "/research/team/" + c for c in CATEGORIES}
 FEEDS["engineering"] = FEED
 FEEDS["science"] = SITE + "/science"
 
 
 def team_category(teams):
-    names = {t.get("title", "").casefold() for t in teams or []}
+    names = {re.sub(r"\s+", "-", t.get("title", "").strip().casefold()) for t in teams or []}
     for category in CATEGORIES:
         if category in names:
             return category
