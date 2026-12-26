@@ -50,6 +50,7 @@ Anthropic 非官方中文译库，按官网研究栏目分类收录。仅确认�
 
 | 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
 | --- | --- | :---: | :---: | :---: |
+| 2026-12-21 | 公开我们当前对齐 Claude 的做法 | [原创摘要](alignment/aligning-claude/summary.md) | — | [Anthropic](https://www.anthropic.com/research/aligning-claude) |
 
 ## Science
 
