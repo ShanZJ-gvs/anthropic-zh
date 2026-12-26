@@ -16,13 +16,13 @@ Anthropic Alignment · 2026-08-28 · [英文原文](https://www.anthropic.com/re
 
 在上述每一方面，Claude 的方法都奏效了。对于全部 10 类对齐失败，Claude 都找到了能改进目标基准且不降低能力的修复方法。最佳方法也在未展示的对齐基准上以及 Petri 上有效；Petri 是一种开源工具，通过模拟对抗性多轮场景来测试未对齐。此外，这些方法在比 Claude 研究循环期间所优化模型大至 4.7 倍的模型上仍然有效。
 
-![Automated researchers closed 85% of the deception safety gap through iterative testing; human researchers closed 20%.](https://assets.claude.com/8d5c3efef987fa36d61dc2ac2c106663db790310.png)
+![Automated research closed 26% to 96% of the safety gap across ten alignment failures, from sycophancy to reward hacking.](https://assets.claude.com/8d5c3efef987fa36d61dc2ac2c106663db790310.png)
 
 **成功缓解多样的对齐失败。** 我们分别应用自动化对齐研究者来缓解 10 类对齐失败，在每种情境中，它都闭合了通向完美表现的安全差距中的很大一部分。
 
 Claude 的得分也高于 28 位最多有八小时来设计方法的人类安全研究者。例如在欺骗方面，Claude 的最佳方法比最佳人类方案高出 20%。然而，由于人类无法对其提交进行迭代，我们较少将其视为直接比较，而更多将其视为一种工作流的证据：Claude 识别出有前景的对齐方法，人类可以进一步打磨。
 
-![Automated research closed 26% to 96% of the safety gap across ten alignment failures, from sycophancy to reward hacking.](https://assets.claude.com/ad62af4ff05e25ccfe37a89fe55a145b4909315b.png)
+![Automated researchers closed 85% of the deception safety gap through iterative testing; human researchers closed 20%.](https://assets.claude.com/ad62af4ff05e25ccfe37a89fe55a145b4909315b.png)
 
 **自动化对齐研究者缓解 Gemma-2-2B 中的欺骗。** Claude 提交了 150 多次缓解欺骗行为的尝试，并在本次运行中达到闭合 82% 安全差距的最终表现。在多次运行中，它平均达到 85%。相比之下，六位经验丰富的安全研究者在相同规则下提出的方法，在训练这些方法时所针对的基准上，平均闭合了通向满分差距的 20%。（误差线为 95% 置信区间。）
 

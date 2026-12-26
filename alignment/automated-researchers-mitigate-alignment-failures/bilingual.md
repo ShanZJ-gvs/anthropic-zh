@@ -28,7 +28,7 @@ Anthropic Alignment · 2026-08-28 · [英文原文](https://www.anthropic.com/re
 
 > On each of these counts, Claude’s methods worked. For all 10 alignment failures, Claude found fixes that improved the target benchmarks without degrading capabilities. The best methods also worked on withheld alignment benchmarks and on Petri, an open-source tool that simulates adversarial multi-turn scenarios for testing misalignment. Moreover, the methods remained effective on models up to 4.7 times larger than those Claude optimized for during the research loop.
 
-![Automated researchers closed 85% of the deception safety gap through iterative testing; human researchers closed 20%.](https://assets.claude.com/8d5c3efef987fa36d61dc2ac2c106663db790310.png)
+![Automated research closed 26% to 96% of the safety gap across ten alignment failures, from sycophancy to reward hacking.](https://assets.claude.com/8d5c3efef987fa36d61dc2ac2c106663db790310.png)
 
 **成功缓解多样的对齐失败。** 我们分别应用自动化对齐研究者来缓解 10 类对齐失败，在每种情境中，它都闭合了通向完美表现的安全差距中的很大一部分。
 
@@ -38,7 +38,7 @@ Claude 的得分也高于 28 位最多有八小时来设计方法的人类安全
 
 > Claude also outscored 28 human safety researchers who had up to eight hours to devise methods. On deception, for example, Claude’s best method performed 20% better than the best human proposal. However, since the humans couldn’t iterate on their submissions, we view this less as a direct comparison and more as evidence for a workflow where Claude identifies promising alignment methods that humans can refine further.
 
-![Automated research closed 26% to 96% of the safety gap across ten alignment failures, from sycophancy to reward hacking.](https://assets.claude.com/ad62af4ff05e25ccfe37a89fe55a145b4909315b.png)
+![Automated researchers closed 85% of the deception safety gap through iterative testing; human researchers closed 20%.](https://assets.claude.com/ad62af4ff05e25ccfe37a89fe55a145b4909315b.png)
 
 **自动化对齐研究者缓解 Gemma-2-2B 中的欺骗。** Claude 提交了 150 多次缓解欺骗行为的尝试，并在本次运行中达到闭合 82% 安全差距的最终表现。在多次运行中，它平均达到 85%。相比之下，六位经验丰富的安全研究者在相同规则下提出的方法，在训练这些方法时所针对的基准上，平均闭合了通向满分差距的 20%。（误差线为 95% 置信区间。）
 
