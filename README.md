@@ -69,6 +69,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2026-07-08 | AI 模型中双重用途知识的关闭开关 | [中文版](alignment/off-switch-dual-use/zh.md) | [双语版](alignment/off-switch-dual-use/bilingual.md) | [Anthropic](https://www.anthropic.com/research/off-switch-dual-use) |
 | 2026-05-08 | 教导 Claude 为何如此 | [中文版](alignment/teaching-claude-why/zh.md) | [双语版](alignment/teaching-claude-why/bilingual.md) | [Anthropic](https://www.anthropic.com/research/teaching-claude-why) |
 | 2026-05-07 | 捐赠我们的开源对齐工具 | [中文版](alignment/donating-open-source-petri/zh.md) | [双语版](alignment/donating-open-source-petri/bilingual.md) | [Anthropic](https://www.anthropic.com/research/donating-open-source-petri) |
+| 2026-04-14 | 自动化对齐研究者：用大语言模型扩展可扩展监督 | [中文版](alignment/automated-alignment-researchers/zh.md) | [双语版](alignment/automated-alignment-researchers/bilingual.md) | [Anthropic](https://www.anthropic.com/research/automated-alignment-researchers) |
 
 ## Science
 
