@@ -9,9 +9,15 @@
   --panel: #f0efe9;
   --blue: #e1e9ef;
   --accent: #514b42;
-  --sans: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --serif: Georgia, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --reading: 'PingFang SC', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --serif: Georgia, Cambria, 'Times New Roman', 'Songti SC', 'Noto Serif CJK SC', serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --reading-size: 1.125rem;
+  --reading-line: 1.84;
+  --english-size: 1.0625rem;
+  --english-line: 1.67;
+  --reading-gap: 1.18em;
   --bar: 56px;
 }
 :root.dark {
@@ -43,7 +49,6 @@ body {
   color: var(--ink);
   font: 16px/1.5 var(--sans);
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
 }
 [hidden] {
   display: none !important;
@@ -96,7 +101,7 @@ a:hover svg:has(use[href='#external']) {
   transform: translate(2px, -2px);
 }
 .page {
-  width: min(1056px, 100% - 80px);
+  width: min(1120px, 100% - 80px);
   margin: auto;
   min-height: 100svh;
   display: flex;
@@ -169,7 +174,8 @@ footer {
 }
 #collection {
   font: 600 clamp(28px, 3vw, 38px) / 1.35 var(--sans);
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
+  text-wrap: balance;
   margin-bottom: 28px;
   scroll-margin-top: 28px;
 }
@@ -194,20 +200,20 @@ footer {
 .listing div {
   padding-top: 18px;
 }
-.listing a:not(:has(img:not([hidden]))) div,
-.listing:only-child div {
-  border-top: 1px solid var(--soft);
+.listing a:not(:has(img:not([hidden]))) div {
+  padding-top: 4px;
 }
 .listing time,
 .credit time {
-  font: 14px var(--sans);
+  font: 13px/1.45 var(--sans);
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .listing h2 {
-  font: 600 21px/1.45 var(--sans);
-  margin: 8px 0 0;
-  letter-spacing: -0.02em;
-  text-wrap: pretty;
+  font: 600 20px/1.4 var(--sans);
+  margin: 6px 0 0;
+  letter-spacing: normal;
+  text-wrap: balance;
 }
 .listing span {
   display: none;
@@ -253,7 +259,6 @@ footer {
 footer {
   justify-content: space-between;
   gap: 8px;
-  border-top: 1px solid var(--soft);
   padding: 22px 0;
   color: var(--muted);
   font-size: 13px;
@@ -268,18 +273,21 @@ footer {
 /* 阅读页 */
 #reading {
   width: min(100%, 1056px);
-  margin: 40px auto 0;
+  margin: clamp(32px, 5vh, 64px) auto 0;
 }
 #reading h1 {
-  font: 600 clamp(30px, 3vw, 38px) / 1.35 var(--sans);
-  margin: 20px 0 4px;
-  letter-spacing: -0.025em;
+  font: 600 clamp(30px, 3.5vw, 44px) / 1.28 var(--sans);
+  margin: 0 0 10px;
+  max-inline-size: 740px;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 .subtitle {
   display: block;
-  font: italic 22px/1.4 var(--serif);
+  font: 400 clamp(18px, 2vw, 21px)/1.5 var(--serif);
+  max-inline-size: 68ch;
   color: var(--secondary);
+  text-wrap: balance;
 }
 .byline {
   display: flex;
@@ -289,7 +297,7 @@ footer {
   position: sticky;
   top: 0;
   z-index: 3;
-  margin-top: 14px;
+  margin-top: 20px;
   background: var(--paper);
   border-bottom: 1px solid var(--soft);
   font-size: 14px;
@@ -304,9 +312,9 @@ footer {
 }
 .columns {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 223px;
-  gap: 7%;
-  margin-top: 34px;
+  grid-template-columns: minmax(0, 720px) minmax(0, 210px);
+  gap: clamp(28px, 5vw, 58px);
+  margin-top: clamp(30px, 5vh, 48px);
   align-items: start;
 }
 aside {
@@ -316,18 +324,19 @@ aside {
   overflow: auto;
 }
 aside h2 {
-  font-size: 15px;
+  font-size: 13px;
   margin-bottom: 12px;
   font-weight: 600;
 }
 .links {
   color: var(--secondary);
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 .links a {
   display: block;
-  padding: 6px 0 6px 15px;
-  border-left: 1px solid var(--soft);
+  padding: 7px 0 7px 12px;
+  border-left: 2px solid transparent;
   overflow-wrap: anywhere;
 }
 .links a[aria-current] {
@@ -342,31 +351,34 @@ aside h2 {
 #prose {
   min-width: 0;
   color: var(--copy);
-  font: 17px/1.8 var(--sans);
-  letter-spacing: 0.01em;
-  overflow-wrap: anywhere;
+  font: 400 var(--reading-size)/var(--reading-line) var(--reading);
+  max-inline-size: 40em;
+  max-inline-size: 40ic;
+  letter-spacing: normal;
+  text-align: start;
+  overflow-wrap: break-word;
   line-break: strict;
 }
 #prose :is(h2, h3, h4) {
   font-weight: 600;
-  line-height: 1.42;
+  line-height: 1.4;
   color: var(--ink);
-  text-wrap: pretty;
-  margin: 1.55em 0 0.65em;
+  text-wrap: balance;
+  margin: 1.8em 0 0.48em;
   scroll-margin-top: calc(var(--bar) + 23px);
 }
 #prose h2 {
-  font-size: 1.65em;
+  font-size: 1.48em;
   letter-spacing: 0;
 }
 #prose h2:first-child {
   margin-top: 0.05em;
 }
 #prose h3 {
-  font-size: 1.32em;
+  font-size: 1.23em;
 }
 #prose h4 {
-  font-size: 1.1em;
+  font-size: 1.07em;
 }
 #prose p {
   text-wrap: pretty;
@@ -374,7 +386,7 @@ aside h2 {
 #prose p,
 #prose ol,
 #prose ul {
-  margin: 0 0 1.3em;
+  margin: 0 0 var(--reading-gap);
 }
 #prose strong {
   font-weight: 600;
@@ -387,23 +399,16 @@ aside h2 {
   text-decoration-thickness: 1px;
 }
 #prose blockquote {
-  margin: -0.67em 0 1.6em;
+  margin: .55em 0 1.35em;
   border-left: 2px solid var(--soft);
-  padding: 0 0 0 1.15em;
-  font-size: 0.87em;
-  line-height: 1.62;
+  padding: 0 0 0 1em;
+  font-size: .96em;
+  line-height: 1.75;
   color: var(--secondary);
   letter-spacing: 0;
 }
 #prose blockquote > :last-child {
   margin-bottom: 0;
-}
-#prose :is(h2, h3, h4) + blockquote {
-  margin-top: -0.85em;
-  font-style: italic;
-  font-size: 1em;
-  border: 0;
-  padding: 0;
 }
 #prose li {
   padding-left: 0.25em;
@@ -427,7 +432,7 @@ table {
   border-collapse: collapse;
   text-align: left;
   min-width: 100%;
-  font: 0.78em/1.65 var(--sans);
+  font: .85em/1.6 var(--sans);
   letter-spacing: 0;
 }
 th,
@@ -443,9 +448,7 @@ th {
 }
 code {
   font:
-    0.83em/1.7 ui-monospace,
-    Menlo,
-    monospace;
+    .88em/1.6 var(--mono);
   background: var(--panel);
   border-radius: 3px;
   padding: 0.15em 0.24em;
@@ -454,14 +457,14 @@ code {
 pre {
   background: var(--panel);
   padding: 1.15em;
-  font-size: 0.88em;
-  line-height: 1.57;
+  font-size: .88em;
+  line-height: 1.65;
   border-radius: 5px;
 }
 pre code {
   background: none;
   padding: 0;
-  font-size: 0.87em;
+  font-size: 1em;
 }
 #prose hr {
   border: 0;
@@ -472,7 +475,7 @@ pre code {
   width: 100%;
   height: auto;
   display: block;
-  margin: 1.5em auto;
+  margin: 1.45em auto .6em;
 }
 #prose img[src^="https://assets.claude.com/"]
 {
@@ -497,24 +500,46 @@ pre code {
 #prose :is(h2, h3, h4) {
   font-family: var(--sans);
 }
-#prose.bilingual blockquote {
-  font: 18px/1.55 var(--serif);
-  border-color: var(--blue);
-  padding-left: 16px;
+/* The counterpart belongs to the preceding translated paragraph, not a new section. */
+#prose.bilingual .translation-en {
+  font: 400 var(--english-size)/var(--english-line) var(--serif);
+  letter-spacing: normal;
+  color: var(--secondary);
+  text-wrap: pretty;
+  text-autospace: no-autospace;
+  hyphens: auto;
 }
-#prose.bilingual :is(h2, h3, h4) + blockquote {
-  font-style: italic;
+#prose.bilingual blockquote.translation-en {
+  font-size: var(--english-size);
+  max-inline-size: 68ch;
+  margin: -.66em 0 1.65em;
+  border: 0;
   padding: 0;
-  margin: -0.8em 0 1em;
-  color: var(--accent);
 }
+#prose.bilingual :is(h2, h3, h4) + blockquote.translation-en {
+  font-size: 1em;
+  margin: -.36em 0 .95em;
+}
+#prose.bilingual li .translation-en {
+  display: inline;
+}
+#prose img + em,
+#prose p:has(> img) + p > em:only-child {
+  font-size: .85em;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+@supports (text-autospace: normal) {
+  #prose { text-autospace: normal; }
+}
+
 @media (max-width: 980px) {
   .page {
     width: calc(100% - 48px);
   }
   .columns {
     gap: 4%;
-    grid-template-columns: minmax(0, 1fr) 190px;
+    grid-template-columns: minmax(0, 1fr) 180px;
   }
 }
 @media (max-width: 800px) {
@@ -541,7 +566,7 @@ pre code {
   }
   .columns {
     display: block;
-    margin-top: 26px;
+    margin-top: 28px;
   }
   aside {
     display: none;
@@ -646,16 +671,14 @@ pre code {
     margin-top: 32px;
   }
   #reading h1 {
-    font-size: clamp(26px, 7.1vw, 32px);
+    font-size: clamp(27px, 7.1vw, 34px);
   }
   .subtitle {
     font-size: 18px;
   }
-  #prose {
-    font-size: 16px;
-  }
-  #prose.bilingual blockquote {
-    font-size: 17px;
+  :root {
+    --reading-size: 1.0625rem;
+    --english-size: 1rem;
   }
   .versions {
     gap: 16px;
@@ -686,15 +709,14 @@ pre code {
 .category-nav {
   position: sticky;
   top: 28px;
-  border-right: 1px solid var(--soft);
-  padding-right: 18px;
+  padding-right: 16px;
 }
 .nav-heading {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
-  letter-spacing: .08em;
-  margin: 0 0 16px 12px;
+  letter-spacing: normal;
+  margin: 0 0 14px 12px;
 }
 .category-links {
   display: grid;
@@ -734,7 +756,8 @@ pre code {
   color: var(--muted);
 }
 .category-count {
-  font: 12px var(--mono);
+  font: 13px/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 .catalog-content {
@@ -742,8 +765,6 @@ pre code {
 }
 .catalog-header {
   margin-bottom: 30px;
-  padding-bottom: 19px;
-  border-bottom: 1px solid var(--soft);
 }
 .catalog-eyebrow {
   font: 14px/1.5 var(--sans);

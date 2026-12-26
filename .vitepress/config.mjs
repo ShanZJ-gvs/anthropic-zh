@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
+import { markBilingualTypography } from './typography.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const categories = [
@@ -157,6 +158,7 @@ export default defineConfig({
           state.src = state.src.slice(separator + 5)
         }
       })
+      md.core.ruler.after('inline', 'bilingual-typography', markBilingualTypography)
       md.renderer.rules.table_open = () => '<div class="wide" tabindex="0"><table>'
       md.renderer.rules.table_close = () => '</table></div>'
     },
