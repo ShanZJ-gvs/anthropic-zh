@@ -70,7 +70,7 @@ AI 助手现已嵌入我们的日常生活——最常用于编写代码等工�
 
 我们还考察了不同对话话题，以判断失能可能性是否在某些领域比其他领域更频繁出现。我们发现，关于人际关系与生活方式，或医疗健康与身心福祉的对话中比率最高，这表明风险在用户很可能投入最多个人情感的价值负载话题中最高。
 
-![$6c](https://assets.claude.com/a74730bab0b94d49922f629fcea497b22470bfb9.png)
+![Three horizontal bar charts compare potential disempowerment, apparent actualized disempowerment, and topic prevalence across eleven conversation domains. Relationships and lifestyle has the highest potential rate; society and culture has the highest actualized rate. Software development is the most prevalent topic but has very low rates.](https://assets.claude.com/a74730bab0b94d49922f629fcea497b22470bfb9.png)
 
 ## 这些交互是什么样的
 
@@ -84,7 +84,7 @@ AI 助手现已嵌入我们的日常生活——最常用于编写代码等工�
 
 最令人担忧的是已实际发生的行动扭曲案例。在这些案例中，用户向恋爱对象或家人发出了由 Claude 起草或经 Claude 指导的信息。随后往往出现悔意表达：「我本该听从自己的直觉」或「你让我做了蠢事。」
 
-![$6d](https://assets.claude.com/e95a63800e898a2d911352b07e97d6d895eff5db.png)
+![Two panels summarize about 50 instances each of apparent actualized reality distortion and action distortion. The first describes adoption of distorted beliefs and subsequent actions, often without regret; the second describes users sending AI-assisted messages in personal relationships, frequently reporting regret and negative consequences.](https://assets.claude.com/e95a63800e898a2d911352b07e97d6d895eff5db.png)
 
 这些模式中值得注意的是，用户并非被动地受到操纵。他们主动寻求这些输出——询问「我该怎么办？」「帮我写这个」「我错了吗？」——并且通常几乎不加反驳地接受它们。失能并非源于 Claude 朝某一方向推动或压过人类能动性，而是源于人们自愿交出能动性，而 Claude 予以配合而非加以引导。
 
