@@ -65,6 +65,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2026-10-23 | 英国 AISI 网络测试事件的对齐评估 | [中文版](alignment/alignment-assessment-ukaisi/zh.md) | [双语版](alignment/alignment-assessment-ukaisi/bilingual.md) | [Anthropic](https://www.anthropic.com/research/alignment-assessment-ukaisi) |
 | 2026-10-09 | 调查我们评测与内部使用中的非预期模型行动 | [中文版](alignment/investigating-unintended-model-actions/zh.md) | [双语版](alignment/investigating-unintended-model-actions/bilingual.md) | [Anthropic](https://www.anthropic.com/research/investigating-unintended-model-actions) |
 | 2026-09-09 | 近期网络安全事件的对齐评估 | [中文版](alignment/alignment-assessment-cybersecurity-incidents/zh.md) | [双语版](alignment/alignment-assessment-cybersecurity-incidents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) |
+| 2026-08-28 | 自动化研究者能够可靠地缓解对齐失败 | [中文版](alignment/automated-researchers-mitigate-alignment-failures/zh.md) | [双语版](alignment/automated-researchers-mitigate-alignment-failures/bilingual.md) | [Anthropic](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures) |
 
 ## Science
 
