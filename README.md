@@ -1,6 +1,6 @@
 # anthropic-zh
 
-Anthropic 非官方中文译库，按官网研究栏目分类收录。仅确认转载授权的新增文章提供纯中文及中英对照版本；其他新增文章提供原创中文摘要与原文链接。
+Anthropic 非官方中文译库，按官网研究栏目分类收录，提供纯中文与中英逐段对照的全文译文。
 
 > [!IMPORTANT]
 > **版权声明 / Copyright Notice**
@@ -48,17 +48,15 @@ Anthropic 非官方中文译库，按官网研究栏目分类收录。仅确认�
 
 ## Alignment
 
-| 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
 | --- | --- | :---: | :---: | :---: |
-| 2026-12-21 | 公开我们当前对齐 Claude 的做法 | [原创摘要](alignment/aligning-claude/summary.md) | — | [Anthropic](https://www.anthropic.com/research/aligning-claude) |
-| 2026-10-27 | AI Agent 如何影响专家的判断 | [原创摘要](alignment/agents-judgment-calls/summary.md) | — | [Anthropic](https://www.anthropic.com/research/agents-judgment-calls) |
 
 ## Science
 
-| 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
 | --- | --- | :---: | :---: | :---: |
 
 ## Economics
 
-| 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
+| 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |
 | --- | --- | :---: | :---: | :---: |

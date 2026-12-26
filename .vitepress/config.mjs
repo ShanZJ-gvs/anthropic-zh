@@ -10,9 +10,9 @@ const categories = [
   { id: 'science', label: 'Science · 科学研究' },
   { id: 'economics', label: 'Economics · 经济研究' },
 ]
-const editions = ['zh', 'bilingual', 'summary']
-const editionLabels = { zh: '中文版', bilingual: '中英对照', summary: '原创摘要' }
-const articlePath = /^(engineering|alignment|science|economics)\/([A-Za-z0-9_-]+)\/(zh|bilingual|summary)\.md$/
+const editions = ['zh', 'bilingual']
+const editionLabels = { zh: '中文版', bilingual: '中英对照' }
+const articlePath = /^(engineering|alignment|science|economics)\/([A-Za-z0-9_-]+)\/(zh|bilingual)\.md$/
 
 // 对应原站工程文章的封面。无封面的译文直接显示标题，无需联网构建。
 const covers = {
@@ -96,7 +96,7 @@ function collectArticles() {
           if (text.trim()) files[edition] = text
         }
       }
-      const text = files.zh || files.bilingual || files.summary
+      const text = files.zh || files.bilingual
       if (!text) continue
       const key = dir.name.toLowerCase()
       if (seen.has(key)) throw new Error('文章重复收录：' + dir.name)
@@ -132,7 +132,7 @@ const articles = collectArticles()
 
 export default defineConfig({
   title: 'Anthropic 中文译库',
-  description: '按研究栏目分类的非官方中文译库与原创摘要。',
+  description: '按研究栏目分类的非官方中文全文译库。',
   lang: 'zh-CN',
   cleanUrls: true,
   appearance: { initialValue: 'light' },

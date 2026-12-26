@@ -127,7 +127,7 @@ function backToTop() {
                 <div>
                   <time v-if="item.date" :datetime="item.date">{{ item.date }}</time>
                   <h2>{{ item.title }}</h2>
-                  <span>{{ item.versions[0].id === 'summary' ? '阅读摘要' : '阅读全文' }}
+                  <span>阅读全文
                     <svg aria-hidden="true"><use href="#arrow" /></svg>
                   </span>
                 </div>
@@ -148,7 +148,7 @@ function backToTop() {
     </main>
     <main v-else><Content /></main>
     <footer>
-      <span>非官方译文及原创摘要，原文版权归相应权利人所有。</span>
+      <span>非官方译文，原文版权归相应权利人所有。</span>
       <button v-if="page.article || page.articles?.length > 3" id="top" @click="backToTop">
         返回顶部 <svg aria-hidden="true"><use href="#arrow" /></svg>
       </button>
