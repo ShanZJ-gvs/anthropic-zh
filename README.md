@@ -62,6 +62,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | --- | --- | :---: | :---: | :---: |
 | 2026-12-21 | 分享我们当前对齐 Claude 的做法 | [中文版](alignment/aligning-claude/zh.md) | [双语版](alignment/aligning-claude/bilingual.md) | [Anthropic](https://www.anthropic.com/research/aligning-claude) |
 | 2026-10-27 | AI Agent 如何塑造专家的判断抉择 | [中文版](alignment/agents-judgment-calls/zh.md) | [双语版](alignment/agents-judgment-calls/bilingual.md) | [Anthropic](https://www.anthropic.com/research/agents-judgment-calls) |
+| 2026-10-23 | 英国 AISI 网络测试事件的对齐评估 | [中文版](alignment/alignment-assessment-ukaisi/zh.md) | [双语版](alignment/alignment-assessment-ukaisi/bilingual.md) | [Anthropic](https://www.anthropic.com/research/alignment-assessment-ukaisi) |
 
 ## Science
 
