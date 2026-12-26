@@ -64,7 +64,10 @@ function backToTop() {
   </svg>
   <div class="page">
     <header class="masthead">
-      <a class="brand" href="/"><strong>Anthropic</strong> 中文译库</a>
+      <a class="brand" href="/">
+        <img src="/reader-icon.svg" alt="" width="28" height="28" class="brand-icon" />
+        <span><strong>Anthropic</strong> 中文译库</span>
+      </a>
       <nav aria-label="网站导航">
         <a
           class="original"

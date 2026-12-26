@@ -135,6 +135,7 @@ const articles = collectArticles()
 
 export default defineConfig({
   title: 'Anthropic 中文译库',
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/reader-icon.svg' }]],
   description: '按研究栏目分类的非官方中文全文译库。',
   lang: 'zh-CN',
   cleanUrls: true,
