@@ -67,6 +67,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2026-09-09 | 近期网络安全事件的对齐评估 | [中文版](alignment/alignment-assessment-cybersecurity-incidents/zh.md) | [双语版](alignment/alignment-assessment-cybersecurity-incidents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) |
 | 2026-08-28 | 自动化研究者能够可靠地缓解对齐失败 | [中文版](alignment/automated-researchers-mitigate-alignment-failures/zh.md) | [双语版](alignment/automated-researchers-mitigate-alignment-failures/bilingual.md) | [Anthropic](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures) |
 | 2026-07-08 | AI 模型中双重用途知识的关闭开关 | [中文版](alignment/off-switch-dual-use/zh.md) | [双语版](alignment/off-switch-dual-use/bilingual.md) | [Anthropic](https://www.anthropic.com/research/off-switch-dual-use) |
+| 2026-05-08 | 教导 Claude 为何如此 | [中文版](alignment/teaching-claude-why/zh.md) | [双语版](alignment/teaching-claude-why/bilingual.md) | [Anthropic](https://www.anthropic.com/research/teaching-claude-why) |
 
 ## Science
 
