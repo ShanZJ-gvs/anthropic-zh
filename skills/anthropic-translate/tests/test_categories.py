@@ -21,6 +21,17 @@ class Categories(unittest.TestCase):
             url = source.SITE + "/research/team/" + slug
             self.assertEqual(source.page_url(url), url)
             self.assertEqual(source.team_category([{"title":title}]), slug)
+    def test_body_footnote_style_preserves_text_and_emphasis(self):
+        row = {"_type":"block", "style":"footnote", "children":[{"_type":"span", "text":"Example citation", "marks":["em"]}]}
+        article = {"title":"Fixture","body":[row]}
+        result = source.blocks(article, source.SITE + "/research/fixture")
+        self.assertEqual(result[1]["kind"], "footnote")
+        self.assertEqual(result[1]["en"], "*Example citation*")
+        self.assertIn("id", result[1])
+        doc = {"blocks":result,"slug":"fixture","category":"alignment","url":source.SITE+"/research/fixture","authors":[],"date":"2026-01-01"}
+        translations = {result[0]["id"]:"测试", result[1]["id"]:"*引用示例*"}
+        self.assertIn("*引用示例*", translate.markdown(doc,translations,False))
+        self.assertIn("> *Example citation*", translate.markdown(doc,translations,True))
     def test_catalog_reads_selected_team(self):
         page = {"posts": [{"slug": {"current": "demo"}, "publishedOn": "2026-01-01", "title": "Demo"}], "hasNextPage": False}
         data = '"articleCount":1,"initialPage":' + json.dumps(page)

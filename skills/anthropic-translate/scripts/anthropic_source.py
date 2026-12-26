@@ -201,7 +201,7 @@ def blocks(article, base):
                     prefix = (max(1, b.get("level") or 1) - 1) * "    "
                     prefix += f"{number}. " if number else "- "
                     add("list", text_span(b, base), prefix=prefix)
-                elif style in ("normal", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6"):
+                elif style in ("normal", "blockquote", "footnote", "h1", "h2", "h3", "h4", "h5", "h6"):
                     add(style, text_span(b, base))
                 else:
                     raise ValueError(f"正文样式未识别 {style}。")
