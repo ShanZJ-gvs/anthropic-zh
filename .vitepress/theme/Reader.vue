@@ -46,7 +46,8 @@ onUnmounted(() => {
     }}</i>
     <div class="byline">
       <div class="credit">
-        Anthropic Engineering
+        Anthropic {{ page.article.categoryLabel }}
+        <template v-if="page.edition === 'summary'"><span>·</span>原创摘要（非全文译文）</template>
         <template v-if="page.article.date">
           <span>·</span><time :datetime="page.article.date">{{ page.article.date }}</time>
         </template>

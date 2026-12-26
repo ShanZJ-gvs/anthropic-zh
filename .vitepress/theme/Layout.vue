@@ -39,7 +39,7 @@ function backToTop() {
       <nav aria-label="网站导航">
         <a
           class="original"
-          href="https://www.anthropic.com/engineering"
+          href="https://www.anthropic.com/research"
           target="_blank"
           rel="noreferrer"
           >原站<svg aria-hidden="true"><use href="#external" /></svg
@@ -58,9 +58,12 @@ function backToTop() {
       </button>
     </header>
     <main v-if="page.articles" id="home">
-      <h1 id="collection" tabindex="-1">工程实践</h1>
-      <div class="articles">
-        <article v-for="item in page.articles" :key="item.slug" class="listing">
+      <h1 id="collection" tabindex="-1">研究文章</h1>
+      <p>非官方学习项目，原文版权归相应权利人所有。如有侵权，请通过 GitHub Issues 联系维护者，我们将立即移除相关内容。</p>
+      <section v-for="category in page.categories" :key="category.id" :id="category.id">
+        <h2>{{ category.label }}</h2>
+        <div class="articles">
+        <article v-for="item in page.articles.filter(a => a.category === category.id)" :key="item.slug" class="listing">
           <a :href="item.versions[0].href">
             <img
               v-if="item.cover"
@@ -73,13 +76,14 @@ function backToTop() {
               <time v-if="item.date" :datetime="item.date">{{ item.date }}</time>
               <h2>{{ item.title }}</h2>
               <span
-                >阅读全文 <svg aria-hidden="true"><use href="#arrow" /></svg
+                >{{ item.versions[0].id === 'summary' ? '阅读摘要' : '阅读全文' }} <svg aria-hidden="true"><use href="#arrow" /></svg
               ></span>
             </div>
           </a>
         </article>
-      </div>
-      <p v-if="!page.articles.length">暂无译文</p>
+        </div>
+        <p v-if="!page.articles.some(a => a.category === category.id)">暂无收录</p>
+      </section>
     </main>
     <Reader v-else-if="page.article" :key="page.relativePath" />
     <main v-else-if="page.isNotFound" class="missing">
@@ -88,7 +92,7 @@ function backToTop() {
     </main>
     <main v-else><Content /></main>
     <footer>
-      <span>非官方译文，原文版权归 Anthropic 所有。</span>
+      <span>非官方译文及原创摘要，原文版权归相应权利人所有。</span>
       <button v-if="page.article || page.articles?.length > 3" id="top" @click="backToTop">
         返回顶部 <svg aria-hidden="true"><use href="#arrow" /></svg>
       </button>

@@ -1,6 +1,6 @@
 # anthropic-zh
 
-Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，涵盖工程实践、前沿研究与产品资讯。
+Anthropic 非官方中文译库，按官网研究栏目分类收录。仅确认转载授权的新增文章提供纯中文及中英对照版本；其他新增文章提供原创中文摘要与原文链接。
 
 > [!IMPORTANT]
 > **版权声明 / Copyright Notice**
@@ -9,7 +9,7 @@ Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，�
 >
 > This is an unofficial, non-commercial educational project, not affiliated with Anthropic. Original content belongs to its respective copyright holders. If you believe any content infringes your rights, please open a GitHub issue and we will promptly remove it.
 
-[Anthropic Engineering 原站](https://www.anthropic.com/engineering)
+[Anthropic Research 原站](https://www.anthropic.com/research) · [Engineering](https://www.anthropic.com/engineering) · [Alignment](https://www.anthropic.com/research/team/alignment) · [Science](https://www.anthropic.com/science) · [Economics](https://www.anthropic.com/research/team/economics)
 
 ## Engineering
 
@@ -45,3 +45,18 @@ Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，�
 | 2025-01-06 | 用 Claude 3.5 Sonnet 提升 SWE-bench Verified 的成绩上限 | [中文版](engineering/swe-bench-sonnet/zh.md) | [双语版](engineering/swe-bench-sonnet/bilingual.md) | [Anthropic](https://www.anthropic.com/research/swe-bench-sonnet) |
 | 2024-12-19 | 构建有效的 Agent | [中文版](engineering/building-effective-agents/zh.md) | [双语版](engineering/building-effective-agents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/building-effective-agents) |
 | 2024-09-19 | 推出上下文检索 | [中文版](engineering/contextual-retrieval/zh.md) | [双语版](engineering/contextual-retrieval/bilingual.md) | [Anthropic](https://www.anthropic.com/research/contextual-retrieval) |
+
+## Alignment
+
+| 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |
+
+## Science
+
+| 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |
+
+## Economics
+
+| 原文发布日期 | 文章 | 纯中文 / 原创摘要 | 中英对照 | 英文原文 |
+| --- | --- | :---: | :---: | :---: |

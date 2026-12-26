@@ -4,8 +4,15 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const editions = ['zh', 'bilingual']
-const articlePath = /^engineering\/([A-Za-z0-9-]+)\/(zh|bilingual)\.md$/
+const categories = [
+  { id: 'engineering', label: 'Engineering · 工程技术' },
+  { id: 'alignment', label: 'Alignment · AI 对齐与安全' },
+  { id: 'science', label: 'Science · 科学研究' },
+  { id: 'economics', label: 'Economics · 经济研究' },
+]
+const editions = ['zh', 'bilingual', 'summary']
+const editionLabels = { zh: '中文版', bilingual: '中英对照', summary: '原创摘要' }
+const articlePath = /^(engineering|alignment|science|economics)\/([A-Za-z0-9_-]+)\/(zh|bilingual|summary)\.md$/
 
 // 对应原站工程文章的封面。无封面的译文直接显示标题，无需联网构建。
 const covers = {
@@ -73,37 +80,48 @@ const covers = {
 
 // 文章以正式译文为准，不依赖 README 表格的列顺序或链接文字。
 function collectArticles() {
-  const folder = join(root, 'engineering')
-  if (!existsSync(folder)) return []
   const articles = []
-  for (const dir of readdirSync(folder, { withFileTypes: true })) {
-    if (!dir.isDirectory() || !/^[A-Za-z0-9-]+$/.test(dir.name)) continue
-    const prefix = 'engineering/' + dir.name + '/'
-    const files = {}
-    for (const edition of editions) {
-      const path = join(root, prefix + edition + '.md')
-      if (existsSync(path)) files[edition] = readFileSync(path, 'utf8')
+  const seen = new Set()
+  for (const category of categories) {
+    const folder = join(root, category.id)
+    if (!existsSync(folder)) continue
+    for (const dir of readdirSync(folder, { withFileTypes: true })) {
+      if (!dir.isDirectory() || !/^[A-Za-z0-9_-]+$/.test(dir.name)) continue
+      const prefix = category.id + '/' + dir.name + '/'
+      const files = {}
+      for (const edition of editions) {
+        const path = join(root, prefix + edition + '.md')
+        if (existsSync(path)) {
+          const text = readFileSync(path, 'utf8')
+          if (text.trim()) files[edition] = text
+        }
+      }
+      const text = files.zh || files.bilingual || files.summary
+      if (!text) continue
+      const key = dir.name.toLowerCase()
+      if (seen.has(key)) throw new Error('文章重复收录：' + dir.name)
+      seen.add(key)
+      const title = text.match(/^#\s+(.+)$/m)?.[1]?.trim() || dir.name
+      const english = files.bilingual?.match(/^# [^\n]+\s*\n> ([^\n]+)/)?.[1]?.trim()
+      const date = text.match(/^.*? · (\d{4}-\d{2}-\d{2}) · \[英文原文\]/m)?.[1]
+      const source = text.match(/\[英文原文\]\((https?:\/\/[^)]+)\)/)?.[1]
+      const versions = Object.keys(files).map((id) => ({
+        id,
+        label: editionLabels[id],
+        href: '/' + prefix + id,
+      }))
+      articles.push({
+        slug: dir.name,
+        category: category.id,
+        categoryLabel: category.label,
+        title,
+        english,
+        date,
+        source,
+        versions,
+        cover: category.id === 'engineering' && files.zh ? covers[dir.name] : undefined,
+      })
     }
-    const text = files.zh || files.bilingual
-    if (!text) continue
-    const title = text.match(/^#\s+(.+)$/m)?.[1]?.trim() || dir.name
-    const english = files.bilingual?.match(/^# [^\n]+\s*\n> ([^\n]+)/)?.[1]?.trim()
-    const date = text.match(/^Anthropic[^\n]*?(\d{4}-\d{2}-\d{2})/m)?.[1]
-    const source = text.match(/\[英文原文\]\((https?:\/\/[^)]+)\)/)?.[1]
-    const versions = Object.keys(files).map((id) => ({
-      id,
-      label: id === 'zh' ? '中文版' : '中英对照',
-      href: '/' + prefix + id,
-    }))
-    articles.push({
-      slug: dir.name,
-      title,
-      english,
-      date,
-      source,
-      versions,
-      cover: covers[dir.name],
-    })
   }
   return articles.sort(
     (a, b) => (b.date || '').localeCompare(a.date || '') || a.slug.localeCompare(b.slug),
@@ -114,7 +132,7 @@ const articles = collectArticles()
 
 export default defineConfig({
   title: 'Anthropic 中文译库',
-  description: 'Anthropic 工程文章的非官方中文译库。',
+  description: '按研究栏目分类的非官方中文译库与原创摘要。',
   lang: 'zh-CN',
   cleanUrls: true,
   appearance: { initialValue: 'light' },
@@ -141,14 +159,15 @@ export default defineConfig({
   },
   transformPageData(page) {
     if (['index.md', 'README.md'].includes(page.relativePath)) {
-      return { title: 'Anthropic 中文译库', titleTemplate: false, articles }
+      return { title: 'Anthropic 中文译库', titleTemplate: false, articles, categories }
     }
     const match = articlePath.exec(page.relativePath)
     if (!match) return
-    const article = articles.find((item) => item.slug === match[1])
+    const article = articles.find((item) => item.category === match[1] && item.slug === match[2])
     if (!article) return
-    const edition = match[2]
+    const edition = match[3]
     const version = article.versions.find((item) => item.id === edition)
+    if (!version) return
     return { title: article.title + ' · ' + version.label, article, edition }
   },
 })
