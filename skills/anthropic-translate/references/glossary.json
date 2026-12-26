@@ -1,0 +1,264 @@
+{
+  "groups": {
+    "模型与产品": {
+      "Anthropic": {
+        "rule": "专名",
+        "note": "开发 Claude 的公司。"
+      },
+      "Claude": {
+        "rule": "专名",
+        "note": "Anthropic 的模型及助手名称。"
+      },
+      "Sonnet": {
+        "rule": "专名",
+        "note": "Claude 模型系列名，保留版本号，如 Claude Sonnet 4.5。"
+      },
+      "Opus": {
+        "rule": "专名",
+        "note": "Claude 模型系列名，如 Claude Opus 4。"
+      },
+      "Haiku": {
+        "rule": "专名",
+        "note": "Claude 模型系列名，如 Claude 3.5 Haiku。"
+      },
+      "Claude Code": {
+        "rule": "专名",
+        "note": "可在项目中阅读、修改代码和运行命令的编程工具。"
+      },
+      "Claude Agent SDK": {
+        "rule": "专名",
+        "note": "用来开发基于 Claude 的 Agent 的工具包。"
+      },
+      "Agent Skills": {
+        "rule": "专名",
+        "note": "将任务说明、资源和可选脚本整理为可复用技能的规范。"
+      },
+      "Model Context Protocol": {
+        "rule": "专名",
+        "note": "模型上下文协议，通常简写为 MCP。"
+      },
+      "MCP": {
+        "rule": "专名",
+        "note": "连接 AI 应用与外部工具、资源的开放协议。"
+      },
+      "GitHub": {
+        "rule": "专名",
+        "note": "托管 Git 仓库并协作开发的平台。"
+      },
+      "SWE-bench": {
+        "rule": "专名",
+        "note": "使用真实软件仓库中的问题评测代码修复能力的基准。"
+      }
+    },
+    "Agent 与工具": {
+      "Agent": {
+        "rule": "保留",
+        "note": "智能体。模型根据目标和当前结果决定下一步行动，必要时调用工具。"
+      },
+      "Subagent": {
+        "rule": "保留",
+        "note": "子智能体。受主 Agent 委派，在相对独立的上下文中处理子任务。"
+      },
+      "Prompt": {
+        "rule": "保留",
+        "note": "提示词。给模型的指令、问题、示例或其他输入。"
+      },
+      "Harness": {
+        "rule": "保留",
+        "note": "负责组织运行过程的程序。Agent Harness 负责调度模型和工具，评测 Harness 负责运行测试并收集结果。"
+      },
+      "Skill": {
+        "rule": "保留",
+        "note": "技能。Agent 可按需加载的一套任务说明及配套资源。"
+      },
+      "API": {
+        "rule": "保留",
+        "note": "应用程序之间约定的调用接口。"
+      },
+      "SDK": {
+        "rule": "保留",
+        "note": "软件开发工具包。"
+      },
+      "CLI": {
+        "rule": "保留",
+        "note": "命令行界面。"
+      },
+      "LLM": {
+        "rule": "保留",
+        "note": "大语言模型。"
+      },
+      "coding agent": {
+        "rule": "译法",
+        "target": "编程 Agent",
+        "note": "能在代码库中进行修改、执行测试等操作的 Agent。"
+      },
+      "workflow": {
+        "rule": "译法",
+        "target": "工作流",
+        "note": "按预先约定的步骤组织模型和工具的调用。"
+      },
+      "tool use": {
+        "rule": "译法",
+        "target": "工具使用",
+        "note": "模型借助外部工具完成任务的能力或过程。"
+      },
+      "tool call": {
+        "rule": "译法",
+        "target": "工具调用",
+        "note": "针对某个工具发起的一次具体请求。"
+      },
+      "sandbox": {
+        "rule": "译法",
+        "target": "沙箱",
+        "note": "限制程序能访问的文件、网络等资源的隔离环境。"
+      },
+      "agent harness": {
+        "rule": "译法",
+        "target": "Agent Harness",
+        "note": "负责处理输入、调度工具和返回结果，让模型能持续执行任务的程序。"
+      }
+    },
+    "上下文与记忆": {
+      "Token": {
+        "rule": "保留",
+        "note": "模型处理文本时使用的基本单位，可能是一个字、词的一部分或标点。"
+      },
+      "context engineering": {
+        "rule": "译法",
+        "target": "上下文工程",
+        "note": "决定每次模型调用应接收哪些指令、记录和外部资料。"
+      },
+      "prompt engineering": {
+        "rule": "译法",
+        "target": "Prompt 工程",
+        "note": "设计和改进 Prompt，使模型更稳定地完成目标任务。"
+      },
+      "system prompt": {
+        "rule": "译法",
+        "target": "系统 Prompt",
+        "note": "在系统层面规定模型行为的指令。"
+      },
+      "context window": {
+        "rule": "译法",
+        "target": "上下文窗口",
+        "note": "模型在一次调用中能够处理的 Token 范围。"
+      },
+      "prompt caching": {
+        "rule": "译法",
+        "target": "Prompt 缓存",
+        "note": "复用重复输入前缀的计算结果。"
+      },
+      "compaction": {
+        "rule": "译法",
+        "target": "上下文压缩",
+        "note": "将较早的交互浓缩为更短的记录，为后续步骤腾出空间。"
+      },
+      "retrieval": {
+        "rule": "译法",
+        "target": "检索",
+        "note": "从外部资料中找到与当前任务有关的内容。"
+      }
+    },
+    "评测": {
+      "evaluation": {
+        "rule": "译法",
+        "target": "评测",
+        "note": "给系统设定任务，依据预定标准判断表现。"
+      },
+      "eval": {
+        "rule": "译法",
+        "target": "评测",
+        "note": "evaluation 的常用简称。"
+      },
+      "eval-driven development": {
+        "rule": "译法",
+        "target": "评测驱动开发",
+        "note": "先用评测明确目标能力，再根据评测结果迭代实现。"
+      },
+      "evaluation suite": {
+        "rule": "译法",
+        "target": "评测套件",
+        "note": "为检验一组能力而组织在一起的评测任务。"
+      },
+      "task": {
+        "rule": "译法",
+        "target": "任务",
+        "note": "一个待解决的问题，通常附有输入和成功标准。"
+      },
+      "trial": {
+        "rule": "译法",
+        "target": "单次试验",
+        "note": "对同一任务的一次独立尝试。一个任务可以运行多次。"
+      },
+      "grader": {
+        "rule": "译法",
+        "target": "评分器",
+        "note": "依据结果或执行过程判定任务完成情况的程序或模型。人工参与时可称为评分者。"
+      },
+      "transcript": {
+        "rule": "译法",
+        "target": "交互记录",
+        "note": "一次运行期间模型、用户和工具之间的消息记录。"
+      },
+      "outcome": {
+        "rule": "译法",
+        "target": "最终结果",
+        "note": "任务结束时实际产生的结果，例如文件是否真的被修改。"
+      },
+      "regression": {
+        "rule": "译法",
+        "target": "回归",
+        "note": "已经具备的能力在后续版本中退化。"
+      },
+      "pass@k": {
+        "rule": "专名",
+        "note": "在 k 次尝试中至少成功一次的概率。"
+      },
+      "pass^k": {
+        "rule": "专名",
+        "note": "k 次尝试全部成功的概率。"
+      },
+      "capability eval": {
+        "rule": "译法",
+        "target": "能力评测",
+        "note": "用尚有提升空间的任务衡量 Agent 能做什么，以及改动带来了多少进步。"
+      },
+      "regression eval": {
+        "rule": "译法",
+        "target": "回归评测",
+        "note": "用 Agent 过去能稳定完成的任务检查改动后是否出现能力退化。"
+      },
+      "eval suite": {
+        "rule": "译法",
+        "target": "评测套件",
+        "note": "evaluation suite 的简写，指一起运行的一组评测任务。"
+      },
+      "eval harness": {
+        "rule": "译法",
+        "target": "评测 Harness",
+        "note": "组织评测任务的运行、记录、评分与结果汇总的程序。全称为 evaluation harness。"
+      },
+      "human grader": {
+        "rule": "译法",
+        "target": "人工评分者",
+        "note": "由人依据标准判定任务表现。谈论评分方式时可译为「人工评分」。"
+      },
+      "rubric": {
+        "rule": "译法",
+        "target": "评分细则",
+        "note": "列出评判维度、分值或各档表现的具体要求，帮助评分者一致地打分。"
+      },
+      "reference solution": {
+        "rule": "译法",
+        "target": "参考解法",
+        "note": "已验证能完成任务的示例解法，用来检查任务是否可解和评分标准是否合理。"
+      }
+    }
+  },
+  "sources": {
+    "Agent 的构建方式": "https://www.anthropic.com/research/building-effective-agents",
+    "长时间运行的 Agent 与 Harness": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+    "Agent 的上下文工程": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+    "Agent 评测方法": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+  }
+}

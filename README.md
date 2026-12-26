@@ -11,6 +11,16 @@ Anthropic 非官方中文译库，按官网研究栏目分类收录，提供纯�
 
 [Anthropic Research 原站](https://www.anthropic.com/research) · [Engineering](https://www.anthropic.com/engineering) · [Alignment](https://www.anthropic.com/research/team/alignment) · [Science](https://www.anthropic.com/science) · [Economics](https://www.anthropic.com/research/team/economics)
 
+## 翻译工作流
+
+项目专用 [Anthropic 翻译 Skill](https://github.com/ShanZJ-gvs/anthropic-zh/blob/main/skills/anthropic-translate/SKILL.md) 与词库、脚本均保存在本仓库，需 Python 3.10+ 和 curl。在仓库根目录运行：
+
+```bash
+python3 -B skills/anthropic-translate/scripts/translate.py list
+```
+
+提交遵循 [Gvs-Skills commit Skill](https://github.com/ShanZJ-gvs/Gvs-Skills/blob/main/skills/commit/SKILL.md)。
+
 ## Engineering
 
 | 原文发布日期 | 文章 | 纯中文 | 中英对照 | 英文原文 |

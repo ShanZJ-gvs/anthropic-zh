@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anthropic 研究文章全文翻译"
+  short_description: "按四个官网栏目全文翻译、生成双版 Markdown"
+  default_prompt: "使用 $anthropic-translate 查看 Anthropic 四个研究栏目，列出本仓库尚未收录的文章供我选择。"

@@ -139,7 +139,7 @@ export default defineConfig({
   scrollOffset: 72,
   // 兼容 Cloudflare 已配置的 cp README.md index.md，也可以直接构建。
   rewrites: existsSync(join(root, 'index.md')) ? {} : { 'README.md': 'index.md' },
-  srcExclude: ['**/.*/*', '**/.*/**', 'AGENTS.md', 'CLAUDE.md'],
+  srcExclude: ['**/.*/*', '**/.*/**', 'AGENTS.md', 'CLAUDE.md', 'skills/**'],
   markdown: {
     headers: { level: [2] },
     anchor: { permalink: false },
