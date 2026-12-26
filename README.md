@@ -2,6 +2,13 @@
 
 Anthropic 非官方中文译库，提供纯中文与中英逐段对照版本，涵盖工程实践、前沿研究与产品资讯。
 
+> [!IMPORTANT]
+> **版权声明 / Copyright Notice**
+>
+> 本项目为非官方、非营利的技术学习项目，与 Anthropic 无关联。原文版权归相应权利人所有。如有侵权，请通过 GitHub Issues 联系维护者，我们将立即移除相关内容。
+>
+> This is an unofficial, non-commercial educational project, not affiliated with Anthropic. Original content belongs to its respective copyright holders. If you believe any content infringes your rights, please open a GitHub issue and we will promptly remove it.
+
 [Anthropic Engineering 原站](https://www.anthropic.com/engineering)
 
 ## Engineering
