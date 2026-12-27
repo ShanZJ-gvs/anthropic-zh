@@ -92,7 +92,7 @@ Agent 式系统的基本构建模块，是增强了检索、工具和记忆等�
 
 > The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory. Our current models can actively use these capabilities—generating their own search queries, selecting appropriate tools, and determining what information to retain.
 
-![Diagram of the augmented LLM. Input goes into the LLM and produces output; the LLM can query retrieval and receive results, call tools and receive responses, and read from or write to memory.](https://assets.claude.com/bba3d0e7336751fea8440726d52709047334962d.png)
+![示意图：增强型 LLM。输入进入 LLM 后得到输出；LLM 可向检索发起查询并接收结果，调用工具并获得响应，以及对记忆进行读写。](https://assets.claude.com/bba3d0e7336751fea8440726d52709047334962d.png)
 
 *图 1*
 
@@ -118,7 +118,7 @@ Prompt 链把任务分解为一系列步骤，每次 LLM 调用处理上一次�
 
 > Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks (see "gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.
 
-![Diagram of the prompt chaining workflow. Input goes to LLM Call 1; Output 1 passes through a Gate. On pass, it continues to LLM Call 2, then Output 2 to LLM Call 3 and Out. On fail, it exits.](https://assets.claude.com/430f593e41769039c477d3e4d6222dc9ad304816.png)
+![示意图：Prompt 链工作流。输入进入 LLM Call 1，输出 1 经过 Gate；通过则进入 LLM Call 2，再经输出 2 进入 LLM Call 3 得到输出，失败则退出。](https://assets.claude.com/430f593e41769039c477d3e4d6222dc9ad304816.png)
 
 *图 2*
 
@@ -148,7 +148,7 @@ Prompt 链工作流
 
 > Routing classifies an input and directs it to a specialized followup task. This workflow allows for separation of concerns, and building more specialized prompts. Without this workflow, optimizing for one kind of input can hurt performance on other inputs.
 
-![Diagram of the routing workflow. Input goes to an LLM Call Router, which directs it to LLM Call 1, LLM Call 2, or LLM Call 3, then to Out.](https://assets.claude.com/65050af354d6cb7a930735dc3c6f6e693b9385a4.png)
+![示意图：路由工作流。输入进入 LLM Call Router，再被导向 LLM Call 1、LLM Call 2 或 LLM Call 3，最终得到输出。](https://assets.claude.com/65050af354d6cb7a930735dc3c6f6e693b9385a4.png)
 
 *图 3*
 
@@ -182,7 +182,7 @@ LLM 有时可以同时处理一项任务，再以程序方式汇总它们的输�
 
 - **投票：** 多次运行同一任务，以获得多样的输出。<br>**Voting:** Running the same task multiple times to get diverse outputs.
 
-![Diagram of the parallelization workflow. Input is sent simultaneously to LLM Call 1, LLM Call 2, and LLM Call 3; an Aggregator combines the results into Out.](https://assets.claude.com/1ac29508ce49cac6f58ec37dd360982dd618cbaa.png)
+![示意图：并行化工作流。输入同时进入 LLM Call 1、LLM Call 2 和 LLM Call 3，结果由 Aggregator 汇总后得到输出。](https://assets.claude.com/1ac29508ce49cac6f58ec37dd360982dd618cbaa.png)
 
 *图 4*
 
@@ -220,7 +220,7 @@ LLM 有时可以同时处理一项任务，再以程序方式汇总它们的输�
 
 > In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.
 
-![Diagram of the orchestrator-workers workflow. Input goes to an Orchestrator, which assigns work to LLM Call 1, LLM Call 2, and LLM Call 3; a Synthesizer combines the results into Out.](https://assets.claude.com/c8fc5373e187c2e37ab755fac1cf82b3bf366718.png)
+![示意图：编排者-工作者工作流。输入进入 Orchestrator，由其分派给 LLM Call 1、LLM Call 2 和 LLM Call 3，再由 Synthesizer 综合后得到输出。](https://assets.claude.com/c8fc5373e187c2e37ab755fac1cf82b3bf366718.png)
 
 *图 5*
 
@@ -250,7 +250,7 @@ LLM 有时可以同时处理一项任务，再以程序方式汇总它们的输�
 
 > In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.
 
-![Diagram of the evaluator-optimizer workflow. Input goes to an LLM Call Generator; the Solution is sent to an LLM Call Evaluator. If accepted, it becomes Out; if rejected, feedback returns to the generator.](https://assets.claude.com/4b2dd710371f70a2380356de4ee3ebbf902f319c.png)
+![示意图：评估者-优化者工作流。输入进入 LLM Call Generator，方案交给 LLM Call Evaluator；通过则输出，拒绝则连同反馈返回生成器。](https://assets.claude.com/4b2dd710371f70a2380356de4ee3ebbf902f319c.png)
 
 *图 6*
 
@@ -284,7 +284,7 @@ Agent 可以处理复杂任务，但其实现往往很直接。它们通常只�
 
 > Agents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop. It is therefore crucial to design toolsets and their documentation clearly and thoughtfully. We expand on best practices for tool development in Appendix 2 ("Prompt Engineering your Tools").
 
-![Diagram of an autonomous agent. A Human interacts with an LLM Call; the LLM Call takes Action on the Environment and receives Feedback, and can also Stop.](https://assets.claude.com/ecba32d35b19d94e892c3c89c3bf59b130e25eb0.png)
+![示意图：自主 Agent。人类与 LLM Call 交互，LLM Call 对环境采取行动并接收反馈，也可停止。](https://assets.claude.com/ecba32d35b19d94e892c3c89c3bf59b130e25eb0.png)
 
 *图 7*
 
@@ -314,7 +314,7 @@ Agent 的自主性意味着更高的成本，以及错误不断累积的可能�
 
 - 我们的[「计算机使用」参考实现](https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo)，其中 Claude 使用计算机完成任务。<br>Our [“computer use” reference implementation](https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo), where Claude uses a computer to accomplish tasks.
 
-![Diagram of the high-level flow of a coding agent. A Human sends a Query through the Interface and clarifies or refines with the LLM until the task is clear; the LLM searches files, writes code, and tests until tests pass, then returns Complete through the Interface for Display.](https://assets.claude.com/41f764808903bc7f18215b43f04e3ed4fc72e2ca.png)
+![示意图：编程 Agent 的高层流程。人类通过界面提出查询，在任务明确前与 LLM 澄清和细化；LLM 搜索文件、编写代码并测试，直到测试通过，再经界面把完成结果展示给人类。](https://assets.claude.com/41f764808903bc7f18215b43f04e3ed4fc72e2ca.png)
 
 *图 8*
 
