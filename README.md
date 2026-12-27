@@ -82,6 +82,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2025-10-09 | 少量样本即可投毒任意规模的 LLM | [中文版](alignment/small-samples-poison/zh.md) | [双语版](alignment/small-samples-poison/bilingual.md) | [Anthropic](https://www.anthropic.com/research/small-samples-poison) |
 | 2025-10-06 | Petri：一款加速 AI 安全研究的开源审计工具 | [中文版](alignment/petri-open-source-auditing/zh.md) | [双语版](alignment/petri-open-source-auditing/bilingual.md) | [Anthropic](https://www.anthropic.com/research/petri-open-source-auditing) |
 | 2025-08-15 | Claude Opus 4 和 4.1 现在可以结束一小部分罕见对话 | [中文版](alignment/end-subset-conversations/zh.md) | [双语版](alignment/end-subset-conversations/bilingual.md) | [Anthropic](https://www.anthropic.com/research/end-subset-conversations) |
+| 2025-06-20 | Agent 式未对齐：LLM 如何可能成为内部威胁 | [中文版](alignment/agentic-misalignment/zh.md) | [双语版](alignment/agentic-misalignment/bilingual.md) | [Anthropic](https://www.anthropic.com/research/agentic-misalignment) |
 
 ## Science
 
