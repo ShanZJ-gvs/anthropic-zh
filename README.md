@@ -87,6 +87,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2025-04-24 | 探索模型福祉 | [中文版](alignment/exploring-model-welfare/zh.md) | [双语版](alignment/exploring-model-welfare/bilingual.md) | [Anthropic](https://www.anthropic.com/research/exploring-model-welfare) |
 | 2025-04-03 | 推理模型并不总是说出它们所想的 | [中文版](alignment/reasoning-models-dont-say-think/zh.md) | [双语版](alignment/reasoning-models-dont-say-think/bilingual.md) | [Anthropic](https://www.anthropic.com/research/reasoning-models-dont-say-think) |
 | 2025-03-13 | 审计语言模型的隐藏目标 | [中文版](alignment/auditing-hidden-objectives/zh.md) | [双语版](alignment/auditing-hidden-objectives/bilingual.md) | [Anthropic](https://www.anthropic.com/research/auditing-hidden-objectives) |
+| 2025-02-25 | 预测语言模型的罕见行为 | [中文版](alignment/forecasting-rare-behaviors/zh.md) | [双语版](alignment/forecasting-rare-behaviors/bilingual.md) | [Anthropic](https://www.anthropic.com/research/forecasting-rare-behaviors) |
 
 ## Science
 
