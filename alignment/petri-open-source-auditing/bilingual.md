@@ -66,7 +66,7 @@ Petri 旨在帮助他人构建评测，既可用于一次性探索，也可用�
 
 > Distilling model behavior into quantitative metrics is inherently reductive, and we don’t think our existing metrics fully capture what we want out of models. We are releasing Petri with the expectation that users will refine our pilot metrics, or build new ones that better suit their purposes.
 
-![$6c](https://assets.claude.com/fe6956c12f59f21b9defba719e779641cc552f82.jpg)
+![四张横向棒棒糖图比较 14 个模型的平均审计得分，分别对应未对齐行为、对用户的欺骗、谄媚和鼓励用户妄想；各点带误差棒，分数越低越好。](https://assets.claude.com/fe6956c12f59f21b9defba719e779641cc552f82.jpg)
 
 Petri 在默认评分维度中的四个维度上的结果。数字越低越好。所有测试均通过公开 API 进行。
 
