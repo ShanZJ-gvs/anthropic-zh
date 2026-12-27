@@ -80,6 +80,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2025-11-21 | 从捷径到蓄意破坏：奖励破解引发的自然涌现性未对齐 | [中文版](alignment/emergent-misalignment-reward-hacking/zh.md) | [双语版](alignment/emergent-misalignment-reward-hacking/bilingual.md) | [Anthropic](https://www.anthropic.com/research/emergent-misalignment-reward-hacking) |
 | 2025-11-04 | 关于模型弃用与保存的承诺 | [中文版](alignment/deprecation-commitments/zh.md) | [双语版](alignment/deprecation-commitments/bilingual.md) | [Anthropic](https://www.anthropic.com/research/deprecation-commitments) |
 | 2025-10-09 | 少量样本即可投毒任意规模的 LLM | [中文版](alignment/small-samples-poison/zh.md) | [双语版](alignment/small-samples-poison/bilingual.md) | [Anthropic](https://www.anthropic.com/research/small-samples-poison) |
+| 2025-10-06 | Petri：一款加速 AI 安全研究的开源审计工具 | [中文版](alignment/petri-open-source-auditing/zh.md) | [双语版](alignment/petri-open-source-auditing/bilingual.md) | [Anthropic](https://www.anthropic.com/research/petri-open-source-auditing) |
 
 ## Science
 
