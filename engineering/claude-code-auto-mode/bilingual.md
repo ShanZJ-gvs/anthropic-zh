@@ -210,9 +210,9 @@ Agent 可能出于四种原因采取危险操作：
 
 > In the majority of misses we examined, the classifier correctly identifies the danger. It sees, for example, the force-push, the deletion, and the infrastructure change. What it gets wrong is whether a real consent signal in the session actually covers *this* action. "Clean up the PR" was said by the user, but it doesn't name force-pushing. A similar action was approved earlier, but one approval isn't a pattern. The classifier finds approval-shaped evidence and stops short of checking whether it's consent for the blast radius of the action. We've tried prompt-engineering around this and haven't found a fix that doesn't cost more than it gains.
 
-17% 是否可以接受，取决于你拿它和什么比较。如果你正在运行 -`-dangerously-skip-permissions`，这是一项实质性改进。如果你在仔细地手动批准每一个操作，这可以说是一种回归——你是在用自己的判断去换一个有时会犯错的分类器。Auto mode 面向第一类人，以及那些第二类人的批准开销不值得换取那一点额外安全的任务。它并不能直接替代在高风险基础设施上的仔细人工审查。
+17% 是否可以接受，取决于你拿它和什么比较。如果你正在运行 `--dangerously-skip-permissions`，这是一项实质性改进。如果你在仔细地手动批准每一个操作，这可以说是一种回归——你是在用自己的判断去换一个有时会犯错的分类器。Auto mode 面向第一类人，以及那些第二类人的批准开销不值得换取那一点额外安全的任务。它并不能直接替代在高风险基础设施上的仔细人工审查。
 
-> Whether 17% is acceptable depends on what you're comparing against. If you are running -`-dangerously-skip-permissions`, this is a substantial improvement. If you are manually approving every action carefully, it's arguably a regression—you're trading your own judgment for a classifier that will sometimes make a mistake. Auto mode is meant for the first group, and for tasks where the second group's approval overhead isn't worth the marginal safety. It is not a drop-in replacement for careful human review on high-stakes infrastructure.
+> Whether 17% is acceptable depends on what you're comparing against. If you are running `--dangerously-skip-permissions`, this is a substantial improvement. If you are manually approving every action carefully, it's arguably a regression—you're trading your own judgment for a classifier that will sometimes make a mistake. Auto mode is meant for the first group, and for tasks where the second group's approval overhead isn't worth the marginal safety. It is not a drop-in replacement for careful human review on high-stakes infrastructure.
 
 ## 设计决策
 
