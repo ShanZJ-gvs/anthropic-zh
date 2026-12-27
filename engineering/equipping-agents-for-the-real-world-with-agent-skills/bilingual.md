@@ -56,9 +56,9 @@ Anthropic Engineering · 2025-10-16 · [英文原文](https://www.anthropic.com/
 
 > To see Skills in action, let’s walk through a real example: one of the skills that powers [Claude’s recently launched document editing abilities](https://www.anthropic.com/news/create-files). Claude already knows a lot about understanding PDFs, but is limited in its ability to manipulate them directly (e.g. to fill out a form). This [PDF skill](https://github.com/anthropics/skills/tree/main/document-skills/pdf) lets us give Claude these new abilities.
 
-最简单的情况下，一项 Skill 是一个包含 `SKILL.md file` 的目录。该文件必须以 YAML frontmatter 开头，其中包含一些必需的元数据：`name` 和 `description`。启动时，Agent 会把每项已安装 Skill 的 `name` 和 `description` 预加载到其系统 Prompt 中。
+最简单的情况下，一项 Skill 是一个包含 `SKILL.md` 文件的目录。该文件必须以 YAML frontmatter 开头，其中包含一些必需的元数据：`name` 和 `description`。启动时，Agent 会把每项已安装 Skill 的 `name` 和 `description` 预加载到其系统 Prompt 中。
 
-> At its simplest, a skill is a directory that contains a `SKILL.md file`. This file must start with YAML frontmatter that contains some required metadata: `name` and `description`. At startup, the agent pre-loads the `name` and `description` of every installed skill into its system prompt.
+> At its simplest, a skill is a directory that contains a `SKILL.md` file. This file must start with YAML frontmatter that contains some required metadata: `name` and `description`. At startup, the agent pre-loads the `name` and `description` of every installed skill into its system prompt.
 
 这些元数据是*渐进披露*的**第一层**：它提供刚好足够的信息，让 Claude 知道何时应使用每项 Skill，而不必把全部内容加载进上下文。该文件的正文是细节的**第二层**。如果 Claude 认为这项 Skill 与当前任务相关，它会通过把完整的 `SKILL.md` 读入上下文来加载这项 Skill。
 

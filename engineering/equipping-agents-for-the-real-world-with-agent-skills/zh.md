@@ -32,7 +32,7 @@ Anthropic Engineering · 2025-10-16 · [英文原文](https://www.anthropic.com/
 
 为了看看 Skill 如何实际运作，我们来走一遍真实例子：支撑 [Claude 最近推出的文档编辑能力](https://www.anthropic.com/news/create-files)的其中一项 Skill。Claude 已经很了解如何理解 PDF，但直接操作它们的能力有限（例如填写表单）。这项 [PDF Skill](https://github.com/anthropics/skills/tree/main/document-skills/pdf) 让我们能够赋予 Claude 这些新能力。
 
-最简单的情况下，一项 Skill 是一个包含 `SKILL.md file` 的目录。该文件必须以 YAML frontmatter 开头，其中包含一些必需的元数据：`name` 和 `description`。启动时，Agent 会把每项已安装 Skill 的 `name` 和 `description` 预加载到其系统 Prompt 中。
+最简单的情况下，一项 Skill 是一个包含 `SKILL.md` 文件的目录。该文件必须以 YAML frontmatter 开头，其中包含一些必需的元数据：`name` 和 `description`。启动时，Agent 会把每项已安装 Skill 的 `name` 和 `description` 预加载到其系统 Prompt 中。
 
 这些元数据是*渐进披露*的**第一层**：它提供刚好足够的信息，让 Claude 知道何时应使用每项 Skill，而不必把全部内容加载进上下文。该文件的正文是细节的**第二层**。如果 Claude 认为这项 Skill 与当前任务相关，它会通过把完整的 `SKILL.md` 读入上下文来加载这项 Skill。
 
