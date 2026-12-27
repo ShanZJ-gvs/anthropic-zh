@@ -211,7 +211,7 @@ Please give a short succinct context to situate this chunk within the overall do
 
 Retrievals @ 10 和 @ 5 的检索结果拆解，以及每个数据集的示例问答，见 [附录 II](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf)。
 
-![分组柱状图：代码库、模糊代码库、小说、ArXiv 论文和科学论文在六种嵌入模型上、前 20 次检索的失败率，比较嵌入、嵌入 + BM25、重排序嵌入 + BM25、上下文嵌入、上下文嵌入 + 上下文 BM25，以及重排序上下文嵌入 + 上下文 BM25。](https://assets.claude.com/646a894ec4e6120cade9951a362f685cd2ec89b2.png)
+![分组柱状图：代码库、模糊代码库、小说、ArXiv 论文和科学论文在六种嵌入模型上、前 20 个文本块的检索失败率，比较嵌入、嵌入 + BM25、重排序嵌入 + BM25、上下文嵌入、上下文嵌入 + 上下文 BM25，以及重排序上下文嵌入 + 上下文 BM25。](https://assets.claude.com/646a894ec4e6120cade9951a362f685cd2ec89b2.png)
 
 *图 6*
 

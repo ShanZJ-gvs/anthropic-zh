@@ -90,7 +90,7 @@ RAG 方案可以通过以下步骤结合嵌入与 BM25 技术，更准确地检�
 
 > By leveraging both BM25 and embedding models, traditional RAG systems can provide more comprehensive and accurate results, balancing precise term matching with broader semantic understanding.
 
-![Diagram of standard RAG. Preprocessing splits the corpus into chunks and writes embeddings and TF-IDF encodings into a vector database and a TF-IDF index; at runtime the query searches both, rank fusion selects the top K chunks, and the generative model produces a response.](https://assets.claude.com/45603646e979c62349ce27744a940abf30200d57.png)
+![示意图：标准 RAG。预处理阶段将语料库拆成文本块，分别经嵌入模型和 TF-IDF 写入向量数据库与 TF-IDF 索引；运行时查询同时检索二者，经排序融合得到前 K 个文本块，再交给生成模型得到回复。](https://assets.claude.com/45603646e979c62349ce27744a940abf30200d57.png)
 
 *图 1*
 
@@ -169,7 +169,7 @@ Please give a short succinct context to situate this chunk within the overall do
 
 > Here’s what the preprocessing flow looks like in practice:
 
-![Diagram of Contextual Retrieval preprocessing. The corpus is split into chunks; Claude generates 50-100 tokens of context for each chunk and prepends it, then the contextualized chunks are written to a vector database and a TF-IDF index.](https://assets.claude.com/2496e7c6fedd7ffaa043895c23a4089638b0c21b.png)
+![示意图：上下文检索预处理。语料库拆成文本块后，Claude 为每个文本块生成 50-100 个 Token 的上下文并前置拼接，再分别写入向量数据库和 TF-IDF 索引。](https://assets.claude.com/2496e7c6fedd7ffaa043895c23a4089638b0c21b.png)
 
 *图 2*
 
@@ -215,7 +215,7 @@ Please give a short succinct context to situate this chunk within the overall do
 
 - **结合上下文嵌入与上下文 BM25，将前 20 个文本块的检索失败率降低了 49%**（5.7% → 2.9%）。<br>**Combining Contextual Embeddings and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 49%** (5.7% → 2.9%).
 
-![Bar chart of average failed retrievals at 20 for standard and Contextual Retrieval. Embedding 5.7%, Embedding + BM25 5.0%, Contextual embedding 3.7%, Contextual embedding + contextual BM25 2.9%.](https://assets.claude.com/7f8d739e491fe6b3ba0e6a9c74e4083d760b88c9.png)
+![柱状图：标准检索与上下文检索在前 20 个文本块上的平均失败检索率。嵌入 5.7%，嵌入 + BM25 5.0%，上下文嵌入 3.7%，上下文嵌入 + 上下文 BM25 2.9%。](https://assets.claude.com/7f8d739e491fe6b3ba0e6a9c74e4083d760b88c9.png)
 
 *图 3*
 
@@ -265,7 +265,7 @@ Please give a short succinct context to situate this chunk within the overall do
 
 4. 将前 K 个文本块作为上下文传入模型，以生成最终结果。<br>Pass the top-K chunks into the model as context to generate the final result.
 
-![Diagram combining Contextual Retrieval and reranking. Preprocessing prepends generated context and writes to a vector database and TF-IDF index; at runtime the query goes through rank fusion for the top N chunks, then a reranker selects the top K chunks for the generative model.](https://assets.claude.com/8f82c6175a64442ceff4334b54fac2ab3436a1d1.png)
+![示意图：结合上下文检索与重排序。预处理阶段生成并前置上下文后写入向量数据库和 TF-IDF 索引；运行时查询经排序融合得到前 N 个文本块，再经重排序器选出前 K 个文本块交给生成模型。](https://assets.claude.com/8f82c6175a64442ceff4334b54fac2ab3436a1d1.png)
 
 *图 4*
 
@@ -287,7 +287,7 @@ Please give a short succinct context to situate this chunk within the overall do
 
 > Specifically, we found that Reranked Contextual Embedding and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 67% (5.7% → 1.9%).
 
-![Bar chart of average failed retrievals at 20 after adding reranking. Embedding 5.7%, Embedding + BM25 5.0%, Reranked embedding + BM25 3.5%, Contextual embedding 3.7%, Contextual embedding + contextual BM25 2.9%, Reranked contextual embedding + contextual BM25 1.9%.](https://assets.claude.com/93a70cfbb7cca35bb8d86ea0a23bdeeb699e8e58.png)
+![柱状图：加入重排序后，标准检索与上下文检索在前 20 个文本块上的平均失败检索率。嵌入 5.7%，嵌入 + BM25 5.0%，重排序嵌入 + BM25 3.5%，上下文嵌入 3.7%，上下文嵌入 + 上下文 BM25 2.9%，重排序上下文嵌入 + 上下文 BM25 1.9%。](https://assets.claude.com/93a70cfbb7cca35bb8d86ea0a23bdeeb699e8e58.png)
 
 *图 5*
 
@@ -341,7 +341,7 @@ Retrievals @ 10 和 @ 5 的检索结果拆解，以及每个数据集的示例�
 
 > See [Appendix II](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf) for the breakdowns for Retrievals @ 10 and @ 5 as well as example questions and answers for each dataset.
 
-![Grouped bar charts of failed retrievals at 20 across codebases, vague codebases, fiction, ArXiv papers, and science papers for six embedding models, comparing embedding, embedding + BM25, reranked embedding + BM25, contextual embedding, contextual embedding + contextual BM25, and reranked contextual embedding + contextual BM25.](https://assets.claude.com/646a894ec4e6120cade9951a362f685cd2ec89b2.png)
+![分组柱状图：代码库、模糊代码库、小说、ArXiv 论文和科学论文在六种嵌入模型上、前 20 个文本块的检索失败率，比较嵌入、嵌入 + BM25、重排序嵌入 + BM25、上下文嵌入、上下文嵌入 + 上下文 BM25，以及重排序上下文嵌入 + 上下文 BM25。](https://assets.claude.com/646a894ec4e6120cade9951a362f685cd2ec89b2.png)
 
 *图 6*
 
