@@ -165,7 +165,7 @@ Anthropic Engineering · 2026-03-24 · [英文原文](https://www.anthropic.com/
 | --- | --- |
 | 矩形填充工具允许通过点击拖拽，用所选图块填充一个矩形区域 | **失败** — 工具只在拖拽起点/终点放置图块，而没有填充该区域。`fillRectangle` 函数存在，但在 mouseUp 时没有被正确触发。 |
 | 用户可以选择并删除已放置的实体出生点 | **失败** — `LevelEditor.tsx:892` 处的 Delete 键处理函数要求同时设置 `selection` 和 `selectedEntityId`，但点击实体只会设置 `selectedEntityId`。条件应为 `selection \|\| (selectedEntityId && activeLayer === 'entity')`。 |
-| 用户可以通过 API 重新排序动画帧 | **失败** — `PUT /frames/reorder` 路由定义在 `/{frame_id}` 路由之后。FastAPI 把 'r`eorder`' 匹配成 frame_id 整数，并返回 422："unable to parse string as an integer." |
+| 用户可以通过 API 重新排序动画帧 | **失败** — `PUT /frames/reorder` 路由定义在 `/{frame_id}` 路由之后。FastAPI 把 `reorder` 匹配成 frame_id 整数，并返回 422："unable to parse string as an integer." |
 
 要让评估器达到这种表现水平，需要下功夫。开箱即用时，Claude 是一个糟糕的 QA Agent。在早期运行中，我看着它识别出正当的问题，然后说服自己这些问题没什么大不了，并照样批准了工作。它也倾向于做表面测试，而不是探查边缘情况，因此更细微的缺陷常常漏过去。调优循环是：阅读评估器的日志，找出它的判断与我不一致的例子，并更新 QA 的 Prompt 来解决这些问题。经过若干轮这样的开发循环，评估器才以一种我觉得合理的方式打分。即便如此，Harness 的输出仍显示出模型 QA 能力的局限：小的布局问题、某些地方感觉不直观的交互，以及评估器没有彻底操作到的、嵌套更深的功能中尚未发现的缺陷。显然，进一步调优还能挖出更多验证空间。但与单独运行相比——那里应用的核心功能根本不能用——提升是显而易见的。
 
