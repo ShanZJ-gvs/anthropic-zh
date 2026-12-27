@@ -78,6 +78,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2025-12-19 | 推出 Bloom：用于自动化行为评测的开源工具 | [中文版](alignment/bloom/zh.md) | [双语版](alignment/bloom/bilingual.md) | [Anthropic](https://www.anthropic.com/research/bloom) |
 | 2025-11-24 | 缓解浏览器使用中的 Prompt 注入风险 | [中文版](alignment/prompt-injection-defenses/zh.md) | [双语版](alignment/prompt-injection-defenses/bilingual.md) | [Anthropic](https://www.anthropic.com/research/prompt-injection-defenses) |
 | 2025-11-21 | 从捷径到蓄意破坏：奖励破解引发的自然涌现性未对齐 | [中文版](alignment/emergent-misalignment-reward-hacking/zh.md) | [双语版](alignment/emergent-misalignment-reward-hacking/bilingual.md) | [Anthropic](https://www.anthropic.com/research/emergent-misalignment-reward-hacking) |
+| 2025-11-04 | 关于模型弃用与保存的承诺 | [中文版](alignment/deprecation-commitments/zh.md) | [双语版](alignment/deprecation-commitments/bilingual.md) | [Anthropic](https://www.anthropic.com/research/deprecation-commitments) |
 
 ## Science
 
