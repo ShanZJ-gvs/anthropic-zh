@@ -46,7 +46,7 @@ Claude 可以用做梦来组织记忆。这可以纠正错误、创建笔记、�
 
 > By “agent memory,” we mean knowledge that Claude gains from experience—including interactions with users and tasks it’s been assigned—and that it retains between sessions, saved as context it can read later. It excludes other ways models can learn or manage context, such as changes to their *weights* (the internal parameters set during training), [*in-context learning*](https://www.anthropic.com/research/in-context-learning-and-induction-heads) (knowledge gained within a single conversation), and [*compaction*](https://platform.claude.com/docs/en/build-with-claude/compaction) (summaries written by Claude that replace its older turns so it can continue working in a new context window).
 
-在人类大脑中，经历之前、期间或之后释放的化学信号可以[标记一段记忆](https://www.nature.com/articles/385533a0)为重要。被标记的记忆在离线期间往往比重放未标记的记忆更频繁。这一过程称为*重放*，有助于稳定这些记忆并将其整合进长期记忆。
+在人类大脑中，经历之前、期间或之后释放的化学信号可以[标记一段记忆](https://www.nature.com/articles/385533a0)为重要。离线期间，被标记的记忆往往比未标记的记忆更频繁地被重放。这一过程称为*重放*，有助于稳定这些记忆并将其整合进长期记忆。
 
 > In the human brain, chemical signals released before, during, or after an experience can [mark a memory](https://www.nature.com/articles/385533a0) as important. Marked memories tend to be replayed more often than unmarked ones during offline periods. This process, called *replay*, helps stabilize and integrate them into long-term memory.
 

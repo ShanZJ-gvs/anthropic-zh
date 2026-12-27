@@ -26,7 +26,7 @@ Claude 可以用做梦来组织记忆。这可以纠正错误、创建笔记、�
 
 所谓「Agent 记忆」，是指 Claude 从经验中获得的知识——包括与用户的交互以及被分配的任务——并在会话之间保留下来，保存为日后可以读取的上下文。它不包括模型学习或管理上下文的其他方式，例如改变其*权重*（训练期间设定的内部参数）、[*上下文学习*](https://www.anthropic.com/research/in-context-learning-and-induction-heads)（在单次对话中获得的知识），以及[*上下文压缩*](https://platform.claude.com/docs/en/build-with-claude/compaction)（由 Claude 写出的摘要，用来替换较早的轮次，使其能在新的上下文窗口中继续工作）。
 
-在人类大脑中，经历之前、期间或之后释放的化学信号可以[标记一段记忆](https://www.nature.com/articles/385533a0)为重要。被标记的记忆在离线期间往往比重放未标记的记忆更频繁。这一过程称为*重放*，有助于稳定这些记忆并将其整合进长期记忆。
+在人类大脑中，经历之前、期间或之后释放的化学信号可以[标记一段记忆](https://www.nature.com/articles/385533a0)为重要。离线期间，被标记的记忆往往比未标记的记忆更频繁地被重放。这一过程称为*重放*，有助于稳定这些记忆并将其整合进长期记忆。
 
 类似地，Claude 可以在会话日志中的显著事件发生时为其加上标记，以便日后更容易找到；也可以把它们[写入](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)记忆存储，例如一个记忆笔记文件夹（图 2）。但在还不知道接下来会发生什么时，Claude 如何判断当下什么是显著的？
 
