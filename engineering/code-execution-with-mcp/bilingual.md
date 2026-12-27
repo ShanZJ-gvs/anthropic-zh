@@ -176,7 +176,7 @@ await salesforce.updateRecord({
 
 Agent 通过探索文件系统来发现工具：列出 `./servers/` 目录以找到可用服务器（例如 `google-drive` 和 `salesforce`），再读取当前需要的具体工具文件（例如 `getDocument.ts` 和 `updateRecord.ts`），以理解每个工具的接口。这样 Agent 只需加载当前任务所需的定义。这会把 Token 用量从 150,000 降到 2,000——时间和成本节省 98.7%。
 
-> The agent discovers tools by exploring the filesystem: listing the `./servers/` directory to find available servers (like `google-drive` and `salesforce`), then reading the specific tool files it needs (like `getDocument.ts` and `updateRecord.ts`) to understand each tool's interface. This lets the agent load only the definitions it needs for the current task. This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%.**
+> The agent discovers tools by exploring the filesystem: listing the `./servers/` directory to find available servers (like `google-drive` and `salesforce`), then reading the specific tool files it needs (like `getDocument.ts` and `updateRecord.ts`) to understand each tool's interface. This lets the agent load only the definitions it needs for the current task. This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%.
 
 Cloudflare [发布了类似发现](https://blog.cloudflare.com/code-mode/)，并把结合 MCP 的代码执行称为 “Code Mode”。核心洞见是一样的：LLM 擅长编写代码，开发者应当利用这一优势，构建能更高效地与 MCP 服务器交互的 Agent。
 
