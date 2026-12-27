@@ -88,7 +88,7 @@ Tool Search Tool 不会预先加载全部工具定义，而是按需发现工具
 
 > Figure 1
 
-与 Claude 传统做法占用 122,800 Token 相比，Tool Search Tool 保留了 191,300 Token 的上下文。
+与 Claude 传统做法保留的 122,800 Token 相比，Tool Search Tool 保留了 191,300 Token 的上下文。
 
 > Tool Search Tool preserves 191,300 tokens of context compared to 122,800 with Claude’s traditional approach.
 
