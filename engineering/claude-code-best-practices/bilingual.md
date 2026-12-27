@@ -253,15 +253,15 @@ Claude Code 并不强加特定工作流，你可以按自己的方式灵活使�
 
 1. **请 Claude 阅读相关文件、图片或 URL**，可以给出笼统指引（“阅读处理日志的那个文件”），也可以给出具体文件名（“阅读 logging.py”），但要明确告诉它暂时不要写任何代码。<br>**Ask Claude to read relevant files, images, or URLs**, providing either general pointers ("read the file that handles logging") or specific filenames ("read logging.py"), but explicitly tell it not to write any code just yet.
 
-    2. 在工作流的这一步，你应当考虑充分使用 Subagent，尤其是面对复杂问题时。让 Claude 使用 Subagent 核实细节，或调查它可能有的特定问题，尤其是在对话或任务早期，往往能保留上下文可用性，而效率损失并不大。<br>This is the part of the workflow where you should consider strong use of subagents, especially for complex problems. Telling Claude to use subagents to verify details or investigate particular questions it might have, especially early on in a conversation or task, tends to preserve context availability without much downside in terms of lost efficiency.
+    - 在工作流的这一步，你应当考虑充分使用 Subagent，尤其是面对复杂问题时。让 Claude 使用 Subagent 核实细节，或调查它可能有的特定问题，尤其是在对话或任务早期，往往能保留上下文可用性，而效率损失并不大。<br>This is the part of the workflow where you should consider strong use of subagents, especially for complex problems. Telling Claude to use subagents to verify details or investigate particular questions it might have, especially early on in a conversation or task, tends to preserve context availability without much downside in terms of lost efficiency.
 
-3. **请 Claude 制定如何处理某个具体问题的计划**。我们建议使用 “think” 一词来触发扩展思考模式，让 Claude 获得额外计算时间，更充分地评估备选方案。这些特定短语在系统中直接对应逐级增加的思考预算：“think” < “think hard” < “think harder” < “ultrathink.” 每一级都会为 Claude 分配更多可用的思考预算。<br>**Ask Claude to make a plan for how to approach a specific problem**. We recommend using the word "think" to trigger extended thinking mode, which gives Claude additional computation time to evaluate alternatives more thoroughly. These specific phrases are mapped directly to increasing levels of thinking budget in the system: "think" < "think hard" < "think harder" < "ultrathink." Each level allocates progressively more thinking budget for Claude to use.
+2. **请 Claude 制定如何处理某个具体问题的计划**。我们建议使用 “think” 一词来触发扩展思考模式，让 Claude 获得额外计算时间，更充分地评估备选方案。这些特定短语在系统中直接对应逐级增加的思考预算：“think” < “think hard” < “think harder” < “ultrathink.” 每一级都会为 Claude 分配更多可用的思考预算。<br>**Ask Claude to make a plan for how to approach a specific problem**. We recommend using the word "think" to trigger extended thinking mode, which gives Claude additional computation time to evaluate alternatives more thoroughly. These specific phrases are mapped directly to increasing levels of thinking budget in the system: "think" < "think hard" < "think harder" < "ultrathink." Each level allocates progressively more thinking budget for Claude to use.
 
-    4. 如果这一步的结果看起来合理，你可以让 Claude 把它的计划写成文档或 GitHub issue，这样如果实现（第 3 步）不符合你的预期，你还可以回到这里重新开始。<br>If the results of this step seem reasonable, you can have Claude create a document or a GitHub issue with its plan so that you can reset to this spot if the implementation (step 3) isn’t what you want.
+    - 如果这一步的结果看起来合理，你可以让 Claude 把它的计划写成文档或 GitHub issue，这样如果实现（第 3 步）不符合你的预期，你还可以回到这里重新开始。<br>If the results of this step seem reasonable, you can have Claude create a document or a GitHub issue with its plan so that you can reset to this spot if the implementation (step 3) isn’t what you want.
 
-5. **请 Claude 用代码实现它的方案**。这也适合请它在实现方案的各个部分时，明确核对其方案是否合理。<br>**Ask Claude to implement its solution in code**. This is also a good place to ask it to explicitly verify the reasonableness of its solution as it implements pieces of the solution.
+3. **请 Claude 用代码实现它的方案**。这也适合请它在实现方案的各个部分时，明确核对其方案是否合理。<br>**Ask Claude to implement its solution in code**. This is also a good place to ask it to explicitly verify the reasonableness of its solution as it implements pieces of the solution.
 
-6. **请 Claude 提交结果并创建 pull request**。如有必要，这时也适合让 Claude 更新 README 或 changelog，说明它刚刚做了什么。<br>**Ask Claude to commit the result and create a pull request**. If relevant, this is also a good time to have Claude update any READMEs or changelogs with an explanation of what it just did.
+4. **请 Claude 提交结果并创建 pull request**。如有必要，这时也适合让 Claude 更新 README 或 changelog，说明它刚刚做了什么。<br>**Ask Claude to commit the result and create a pull request**. If relevant, this is also a good time to have Claude update any READMEs or changelogs with an explanation of what it just did.
 
 第 1–2 步至关重要——没有它们，Claude 往往会直接跳去写代码求解。有时这正是你想要的，但对于需要先深入思考的问题，先让 Claude 调研并规划，会显著提升表现。
 
@@ -283,9 +283,9 @@ Claude Code 并不强加特定工作流，你可以按自己的方式灵活使�
 
 4. **请 Claude 编写能通过测试的代码**，并指示它不要修改测试。告诉 Claude 一直做到所有测试通过。Claude 通常需要几轮迭代：写代码、运行测试、调整代码，再运行测试。<br>**Ask Claude to write code that passes the tests**, instructing it not to modify the tests. Tell Claude to keep going until all tests pass. It will usually take a few iterations for Claude to write code, run the tests, adjust the code, and run the tests again.
 
-    5. 在这一阶段，请它用独立的 Subagent 核实实现没有过拟合到测试上，可能会有帮助<br>At this stage, it can help to ask it to verify with independent subagents that the implementation isn’t overfitting to the tests
+    - 在这一阶段，请它用独立的 Subagent 核实实现没有过拟合到测试上，可能会有帮助<br>At this stage, it can help to ask it to verify with independent subagents that the implementation isn’t overfitting to the tests
 
-6. **当你对改动满意后，请 Claude 提交代码**。<br>**Ask Claude to commit the code** once you’re satisfied with the changes.
+5. **当你对改动满意后，请 Claude 提交代码**。<br>**Ask Claude to commit the code** once you’re satisfied with the changes.
 
 当 Claude 有清晰的迭代目标时——视觉稿、测试用例或其他形式的输出——它的表现最好。通过提供测试这类预期输出，Claude 可以做出改动、评估结果，并逐步改进直到成功。
 
