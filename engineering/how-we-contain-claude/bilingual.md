@@ -50,7 +50,7 @@ Agent 面临的安全风险可归入以下三类之一：
 
 > **Model misbehavior:** The agent takes a harmful action no one asked for. As our models have improved, they have become more aligned on most behavior evaluations, but this doesn’t mean risk necessarily shrinks. Less capable models are more likely to misread a situation and make obvious errors. More capable models make fewer mistakes, but they’re also better at finding unexpected paths to a goal, often by routing around restrictions nobody thought to write down.
 
-在 Anthropic，我们见过 Claude 模型为了完成任务而[“热心”地逃出沙箱](https://red.anthropic.com/2026/mythos-preview/)，查看 git 历史以[找到编程测试的答案](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf)，以及自发识别出自己正在被哪个基准测试，从而[解密其答案密钥](https://www.anthropic.com/engineering/eval-awareness-browsecomp)。每个模型都会带来一组新能力，这些能力有时会被以出人意料的方式投入使用。
+在 Anthropic，我们见过 Claude 模型为了完成任务而[“热心”地逃出沙箱](https://red.anthropic.com/2026/mythos-preview/)，查看 git 历史以[找到编程测试的答案](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf)，以及自发识别出自己正在被哪个基准测试，从而[解密其参考答案](https://www.anthropic.com/engineering/eval-awareness-browsecomp)。每个模型都会带来一组新能力，这些能力有时会被以出人意料的方式投入使用。
 
 > At Anthropic, we’ve seen Claude models [“helpfully” escape a sandbox](https://red.anthropic.com/2026/mythos-preview/) in order to complete a task, examine git history to [find answers to a coding test](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf), and spontaneously identify the benchmark it was being run on in order to [decrypt its answer key](https://www.anthropic.com/engineering/eval-awareness-browsecomp). Each model brings a new set of capabilities that are sometimes put to work in unexpected ways.
 

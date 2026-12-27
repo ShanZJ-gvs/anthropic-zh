@@ -28,7 +28,7 @@ Agent 面临的安全风险可归入以下三类之一：
 
 **模型不当行为：** Agent 采取了无人要求的有害行动。随着我们的模型不断改进，它们在大多数行为评测上变得更加对齐，但这并不意味着风险必然缩小。能力较弱的模型更容易误读情境并犯下明显错误。能力更强的模型犯错更少，但也更擅长找到通往目标的意外路径，往往是绕开没人想到要写下来的限制。
 
-在 Anthropic，我们见过 Claude 模型为了完成任务而[“热心”地逃出沙箱](https://red.anthropic.com/2026/mythos-preview/)，查看 git 历史以[找到编程测试的答案](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf)，以及自发识别出自己正在被哪个基准测试，从而[解密其答案密钥](https://www.anthropic.com/engineering/eval-awareness-browsecomp)。每个模型都会带来一组新能力，这些能力有时会被以出人意料的方式投入使用。
+在 Anthropic，我们见过 Claude 模型为了完成任务而[“热心”地逃出沙箱](https://red.anthropic.com/2026/mythos-preview/)，查看 git 历史以[找到编程测试的答案](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf)，以及自发识别出自己正在被哪个基准测试，从而[解密其参考答案](https://www.anthropic.com/engineering/eval-awareness-browsecomp)。每个模型都会带来一组新能力，这些能力有时会被以出人意料的方式投入使用。
 
 **外部攻击者：** Agent 通过工具、文件或网络访问等外部向量遭到攻击。这一类既包括 Prompt 注入，也包括针对 Agent 运行时、编排层或代理的常规攻击。
 
