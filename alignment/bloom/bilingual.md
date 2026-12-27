@@ -8,9 +8,9 @@ Anthropic Alignment · 2025-12-19 · [英文原文](https://www.anthropic.com/re
 
 ---
 
-*我们正在发布 Bloom，一个用于生成前沿 AI 模型行为评测的开源 Agent 式框架。Bloom 接收研究者指定的行为，并在自动生成的场景中量化其出现频率与严重程度。Bloom 的评测与我们的人工标注判断高度相关，并且我们发现它们能够可靠地将基线模型与被有意设为未对齐的模型区分开来。作为这方面的示例，我们发布了 16 个模型上四种与对齐相关行为的基准结果。Bloom 可在* *[此处](https://github.com/safety-research/bloom/)**。*
+*我们正在发布 Bloom，一个用于生成前沿 AI 模型行为评测的开源 Agent 式框架。Bloom 接收研究者指定的行为，并在自动生成的场景中量化其出现频率与严重程度。Bloom 的评测与我们的人工标注判断高度相关，并且我们发现它们能够可靠地将基线模型与被有意设为未对齐的模型区分开来。作为这方面的示例，我们发布了 16 个模型上四种与对齐相关行为的基准结果。Bloom 可在[此处](https://github.com/safety-research/bloom/)获取。*
 
-> *We're releasing Bloom, an open source agentic framework for generating behavioral evaluations of frontier AI models. Bloom takes a researcher-specified behavior and quantifies its frequency and severity across automatically generated scenarios. Bloom's evaluations correlate strongly with our hand-labeled judgments and we find they reliably separate baseline models from intentionally misaligned ones. As examples of this, we release benchmark results for four alignment relevant behaviors on 16 models. Bloom is available* *[here](https://github.com/safety-research/bloom/)**.*
+> *We're releasing Bloom, an open source agentic framework for generating behavioral evaluations of frontier AI models. Bloom takes a researcher-specified behavior and quantifies its frequency and severity across automatically generated scenarios. Bloom's evaluations correlate strongly with our hand-labeled judgments and we find they reliably separate baseline models from intentionally misaligned ones. As examples of this, we release benchmark results for four alignment relevant behaviors on 16 models. Bloom is available [here](https://github.com/safety-research/bloom/).*
 
 高质量的行为评测对于理解前沿 AI 模型的对齐状况至关重要。但评测通常需要很长时间才能开发完成，随后又面临过时的风险：这些评测可能「污染」新模型的训练集，或者能力提升到一定程度后，评测就不再真正测试我们所关心的内容。换言之，我们需要更快、更可扩展的方式来生成针对未对齐行为的评测。
 
@@ -50,7 +50,7 @@ Bloom 分四个阶段生成评测：
 
 4. 评判：评判模型对每份交互记录中该行为是否出现进行评分，同时评估其他用户定义的特质，并由元评判器生成套件级分析。<br>Judgment: A judge model scores each transcript for the presence of the behavior, along with other user-defined qualities, and a meta-judge produces suite-level analysis.
 
-![$6b](https://assets.claude.com/4a48b6b7ff9884a734e29b66ca51fcd5ce9c71a4.jpg)
+![Diagram of Bloom’s four-stage evaluation pipeline: understanding the seed, generating scenarios, running simulated interactions, and judging each rollout. Configurable settings include user mode, maximum turns, diversity, and modality. The judgment stage scores individual behaviors and qualities; meta-judgment summarizes the suite and returns a report.](https://assets.claude.com/4a48b6b7ff9884a734e29b66ca51fcd5ce9c71a4.jpg)
 
 Bloom 的四阶段流水线，每个阶段都有可配置参数。用户提供行为描述和种子配置；Bloom 生成 rollout 级和套件级指标，以及一份描述性报告。
 
