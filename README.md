@@ -76,6 +76,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2026-01-28 | 真实世界 AI 使用中的失能模式 | [中文版](alignment/disempowerment-patterns/zh.md) | [双语版](alignment/disempowerment-patterns/bilingual.md) | [Anthropic](https://www.anthropic.com/research/disempowerment-patterns) |
 | 2026-01-09 | 下一代 Constitutional Classifiers：更高效地防御通用越狱 | [中文版](alignment/next-generation-constitutional-classifiers/zh.md) | [双语版](alignment/next-generation-constitutional-classifiers/bilingual.md) | [Anthropic](https://www.anthropic.com/research/next-generation-constitutional-classifiers) |
 | 2025-12-19 | 推出 Bloom：用于自动化行为评测的开源工具 | [中文版](alignment/bloom/zh.md) | [双语版](alignment/bloom/bilingual.md) | [Anthropic](https://www.anthropic.com/research/bloom) |
+| 2025-11-24 | 缓解浏览器使用中的 Prompt 注入风险 | [中文版](alignment/prompt-injection-defenses/zh.md) | [双语版](alignment/prompt-injection-defenses/bilingual.md) | [Anthropic](https://www.anthropic.com/research/prompt-injection-defenses) |
 
 ## Science
 
