@@ -79,6 +79,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2025-11-24 | 缓解浏览器使用中的 Prompt 注入风险 | [中文版](alignment/prompt-injection-defenses/zh.md) | [双语版](alignment/prompt-injection-defenses/bilingual.md) | [Anthropic](https://www.anthropic.com/research/prompt-injection-defenses) |
 | 2025-11-21 | 从捷径到蓄意破坏：奖励破解引发的自然涌现性未对齐 | [中文版](alignment/emergent-misalignment-reward-hacking/zh.md) | [双语版](alignment/emergent-misalignment-reward-hacking/bilingual.md) | [Anthropic](https://www.anthropic.com/research/emergent-misalignment-reward-hacking) |
 | 2025-11-04 | 关于模型弃用与保存的承诺 | [中文版](alignment/deprecation-commitments/zh.md) | [双语版](alignment/deprecation-commitments/bilingual.md) | [Anthropic](https://www.anthropic.com/research/deprecation-commitments) |
+| 2025-10-09 | 少量样本即可投毒任意规模的 LLM | [中文版](alignment/small-samples-poison/zh.md) | [双语版](alignment/small-samples-poison/bilingual.md) | [Anthropic](https://www.anthropic.com/research/small-samples-poison) |
 
 ## Science
 
