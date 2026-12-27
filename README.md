@@ -84,6 +84,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2025-08-15 | Claude Opus 4 和 4.1 现在可以结束一小部分罕见对话 | [中文版](alignment/end-subset-conversations/zh.md) | [双语版](alignment/end-subset-conversations/bilingual.md) | [Anthropic](https://www.anthropic.com/research/end-subset-conversations) |
 | 2025-06-20 | Agent 式未对齐：LLM 如何可能成为内部威胁 | [中文版](alignment/agentic-misalignment/zh.md) | [双语版](alignment/agentic-misalignment/bilingual.md) | [Anthropic](https://www.anthropic.com/research/agentic-misalignment) |
 | 2025-06-16 | SHADE-Arena：评测 LLM Agent 的蓄意破坏与监控 | [中文版](alignment/shade-arena-sabotage-monitoring/zh.md) | [双语版](alignment/shade-arena-sabotage-monitoring/bilingual.md) | [Anthropic](https://www.anthropic.com/research/shade-arena-sabotage-monitoring) |
+| 2025-04-24 | 探索模型福祉 | [中文版](alignment/exploring-model-welfare/zh.md) | [双语版](alignment/exploring-model-welfare/bilingual.md) | [Anthropic](https://www.anthropic.com/research/exploring-model-welfare) |
 
 ## Science
 
