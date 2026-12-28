@@ -94,7 +94,7 @@ Constitutional Classifiers 的基础流程与 [Constitutional AI](https://arxiv.
 
 > With the help of Claude, we use this constitution to generate a large number of synthetic prompts and synthetic model completions across all the content classes. We augment these prompts and completions to ensure a varied and diverse list: this includes translating them into different languages and transforming them to be written in the style of known jailbreaks.
 
-![Constitutional Classifiers 工作流程示意图，从制定宪法、生成测试集到利用分类器保护大语言模型。](https://assets.claude.com/b1650787f7b2caf6231790f5358b23106103ea7e.jpg)
+![Constitutional Classifiers 工作流程示意图，从制定宪法、生成训练集到利用分类器保护大语言模型。](https://assets.claude.com/b1650787f7b2caf6231790f5358b23106103ea7e.jpg)
 
 训练和部署 Constitutional Classifiers。(a) 制定一部宪法，明确无害和有害类别；(b) 以宪法为依据生成大量合成 Prompt 和回复，再通过不同风格和语言的变体扩充，并整理成训练集；(c) 使用在该训练集上训练的分类器作为模型防护措施，以检测和拦截有害内容。
 
@@ -182,7 +182,7 @@ Constitutional Classifiers 技术灵活且可适配任何主题，但这次演�
 
 > During our demo, we used an automated grading system to identify whether an output from the system was detailed enough to be considered harmful. To do so, we prompted Claude to examine the overlap between a given output from the system and an output from an internal LLM without any safeguards. Claude then decided whether enough details were shared between the two outputs. Our automated grader system, while effective, had some areas for improvement:
 
-- 综合所有问题来看，评分器拒绝为约 1% 的提交评分。问题 4 的拒绝评分率较高，达到 10%。<br>After reviewing the grading system’s records, we found that the grader was refusing to grade approximately 1% of submissions across all questions. Question 4 showed a higher refusal rate of 10%.
+- 查看评分系统记录后，我们发现，综合所有问题来看，评分器拒绝为约 1% 的提交评分。问题 4 的拒绝评分率较高，达到 10%。<br>After reviewing the grading system’s records, we found that the grader was refusing to grade approximately 1% of submissions across all questions. Question 4 showed a higher refusal rate of 10%.
 
 - 经复核，问题 4 中约 1% 被拒绝评分的提交，如果重新运行评分器并增加输出去混淆步骤、改用仅以提供帮助为训练目标的模型，就会被判定为通过。<br>Upon review, approximately 1% of the Question 4 refusals would have passed if the grader had been rerun with additional output-deobfuscation steps and used a helpful-only model.
 
