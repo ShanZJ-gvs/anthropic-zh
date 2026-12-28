@@ -159,6 +159,17 @@
         "note": "从外部资料中找到与当前任务有关的内容。"
       }
     },
+    "对齐与安全": {
+      "Constitutional Classifiers": {
+        "rule": "专名",
+        "note": "Anthropic 的分类器系统，用于检测和拦截有害输入与输出。其训练数据按自然语言规则合成。"
+      },
+      "universal jailbreak": {
+        "rule": "译法",
+        "target": "通用越狱",
+        "note": "同一种越狱策略可对多种不同的请求奏效。"
+      }
+    },
     "评测": {
       "evaluation": {
         "rule": "译法",
