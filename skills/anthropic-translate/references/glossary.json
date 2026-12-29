@@ -160,6 +160,20 @@
       }
     },
     "对齐与安全": {
+      "character training": {
+        "rule": "译法",
+        "target": "品格训练",
+        "note": "在对齐微调中培养模型的好奇心、开放心态等品格特质。此处 character 指品格，与表示个性的 personality 有别。"
+      },
+      "Constitutional AI": {
+        "rule": "专名",
+        "note": "Anthropic 提出的一种训练方法，以一组明确的原则指导模型评判和改进回答。"
+      },
+      "preference model": {
+        "rule": "译法",
+        "target": "偏好模型",
+        "note": "根据对不同回答的偏好排序等数据训练，预测哪个回答更符合给定偏好。"
+      },
       "alignment faking": {
         "rule": "译法",
         "target": "对齐伪装",
