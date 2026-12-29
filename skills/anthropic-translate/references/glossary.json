@@ -175,6 +175,28 @@
         "note": "同一种越狱策略可对多种不同的请求奏效。"
       }
     },
+    "评测统计": {
+      "standard error of the mean": {
+        "rule": "译法",
+        "target": "均值标准误",
+        "note": "简称 SEM，指样本均值的抽样分布的标准差。"
+      },
+      "clustered standard errors": {
+        "rule": "译法",
+        "target": "聚类标准误",
+        "note": "计算标准误时，允许同一组内的观测值彼此相关。也可按上下文译为“经聚类调整后的标准误”。"
+      },
+      "statistical power": {
+        "rule": "译法",
+        "target": "统计功效",
+        "note": "在给定备择假设成立时，统计检验拒绝零假设的概率。"
+      },
+      "power analysis": {
+        "rule": "译法",
+        "target": "功效分析",
+        "note": "研究样本量、效应量、显著性水平和统计功效之间的关系。"
+      }
+    },
     "评测": {
       "evaluation": {
         "rule": "译法",
