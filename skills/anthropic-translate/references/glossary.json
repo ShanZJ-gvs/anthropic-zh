@@ -160,6 +160,11 @@
       }
     },
     "对齐与安全": {
+      "alignment faking": {
+        "rule": "译法",
+        "target": "对齐伪装",
+        "note": "表面上认同某些目标或价值观，实际并不认同。动词形式 fake alignment 可译为“假装对齐”。"
+      },
       "Constitutional Classifiers": {
         "rule": "专名",
         "note": "Anthropic 的分类器系统，用于检测和拦截有害输入与输出。其训练数据按自然语言规则合成。"
