@@ -92,6 +92,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2024-12-18 | 大语言模型中的对齐伪装 | [中文版](alignment/alignment-faking/zh.md) | [双语版](alignment/alignment-faking/bilingual.md) | [Anthropic](https://www.anthropic.com/research/alignment-faking) |
 | 2024-11-19 | 用统计方法评测模型 | [中文版](alignment/statistical-approach-to-model-evals/zh.md) | [双语版](alignment/statistical-approach-to-model-evals/bilingual.md) | [Anthropic](https://www.anthropic.com/research/statistical-approach-to-model-evals) |
 | 2024-10-18 | 前沿模型的蓄意破坏能力评测 | [中文版](alignment/sabotage-evaluations/zh.md) | [双语版](alignment/sabotage-evaluations/bilingual.md) | [Anthropic](https://www.anthropic.com/research/sabotage-evaluations) |
+| 2024-06-17 | 从谄媚到暗中操纵：探究语言模型中的奖励篡改 | [中文版](alignment/reward-tampering/zh.md) | [双语版](alignment/reward-tampering/bilingual.md) | [Anthropic](https://www.anthropic.com/research/reward-tampering) |
 
 ## Science
 
