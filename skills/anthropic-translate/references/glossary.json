@@ -160,6 +160,26 @@
       }
     },
     "对齐与安全": {
+      "sleeper agent": {
+        "rule": "译法",
+        "target": "潜伏 Agent",
+        "note": "平时表现正常，遇到特定触发条件时才按隐藏目标行事的模型。"
+      },
+      "linear probe": {
+        "rule": "译法",
+        "target": "线性探针",
+        "note": "用线性模型从神经网络的内部激活中读出某种信息。"
+      },
+      "defection probe": {
+        "rule": "译法",
+        "target": "背离探针",
+        "note": "根据模型的内部激活，预测它何时会背离预期行为、转而追求危险的隐藏目标。"
+      },
+      "residual stream": {
+        "rule": "译法",
+        "target": "残差流",
+        "note": "Transformer 各层通过残差连接传递并逐步更新的向量表示。"
+      },
       "character training": {
         "rule": "译法",
         "target": "品格训练",
