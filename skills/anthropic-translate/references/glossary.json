@@ -143,6 +143,11 @@
         "target": "上下文窗口",
         "note": "模型在一次调用中能够处理的 Token 范围。"
       },
+      "in-context learning": {
+        "rule": "译法",
+        "target": "上下文学习",
+        "note": "模型利用当前 Prompt 中的信息学习如何完成任务，无需更新模型参数。"
+      },
       "prompt caching": {
         "rule": "译法",
         "target": "Prompt 缓存",
@@ -208,6 +213,11 @@
         "target": "通用越狱",
         "note": "同一种越狱策略可对多种不同的请求奏效。"
       },
+      "many-shot jailbreaking": {
+        "rule": "译法",
+        "target": "多示例越狱",
+        "note": "指利用大量示例诱使模型绕过安全防护的攻击。这里的 shot 指一段示例对话。"
+      },
       "Responsible Scaling Policy": {
         "rule": "译法",
         "target": "负责任扩展政策",
@@ -245,6 +255,11 @@
       }
     },
     "评测统计": {
+      "power law": {
+        "rule": "译法",
+        "target": "幂律",
+        "note": "一个量与另一个量的某次幂成正比的关系。"
+      },
       "standard error of the mean": {
         "rule": "译法",
         "target": "均值标准误",
