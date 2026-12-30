@@ -103,6 +103,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2023-08-08 | 将模型输出追溯到训练数据 | [中文版](alignment/influence-functions/zh.md) | [双语版](alignment/influence-functions/bilingual.md) | [Anthropic](https://www.anthropic.com/research/influence-functions) |
 | 2023-07-18 | 问题分解提升模型生成推理的忠实性 | [中文版](alignment/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning/zh.md) | [双语版](alignment/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning/bilingual.md) | [Anthropic](https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning) |
 | 2023-07-18 | 测量思维链推理的忠实性 | [中文版](alignment/measuring-faithfulness-in-chain-of-thought-reasoning/zh.md) | [双语版](alignment/measuring-faithfulness-in-chain-of-thought-reasoning/bilingual.md) | [Anthropic](https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning) |
+| 2022-12-19 | 用模型撰写的评测发现语言模型行为 | [中文版](alignment/discovering-language-model-behaviors-with-model-written-evaluations/zh.md) | [双语版](alignment/discovering-language-model-behaviors-with-model-written-evaluations/bilingual.md) | [Anthropic](https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations) |
 
 ## Science
 

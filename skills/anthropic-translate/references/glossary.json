@@ -263,6 +263,11 @@
         "target": "谄媚",
         "note": "指模型迎合用户的偏好或观点，即使回答可能有违事实。"
       },
+      "RLHF": {
+        "rule": "译法",
+        "target": "基于人类反馈的强化学习",
+        "note": "Reinforcement Learning from Human Feedback 的缩写，首次出现时括注 RLHF，后文可直接用缩写。"
+      },
       "specification gaming": {
         "rule": "译法",
         "target": "钻规则的空子",
@@ -419,6 +424,11 @@
         "rule": "译法",
         "target": "参考解法",
         "note": "已验证能完成任务的示例解法，用来检查任务是否可解和评分标准是否合理。"
+      },
+      "inverse scaling": {
+        "rule": "译法",
+        "target": "逆缩放",
+        "note": "模型随规模增大反而在某些指标上表现变差的现象。"
       }
     }
   },
