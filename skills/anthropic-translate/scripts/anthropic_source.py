@@ -129,6 +129,16 @@ def link(url, base):
     return url.replace(" ", "%20").replace("(", "%28").replace(")", "%29")
 
 
+def internal_href(entry):
+    # Sanity internalLink 注释没有 href，目标由 reference 的栏目和 slug 构成。
+    ref = entry.get("reference") or {}
+    url = entry.get("linkedUrl") or ref.get("linkedUrl")
+    slug = ref.get("slug")
+    if not url and slug and re.fullmatch(SLUG, slug) and ref.get("articleType") in ("research", "engineering"):
+        url = f"{SITE}/{ref['articleType']}/{slug}"
+    return url
+
+
 def text_span(block, base):
     defs = {d["_key"]: d for d in block.get("markDefs") or []}
     result = []
@@ -148,9 +158,11 @@ def text_span(block, base):
         for mark in marks:
             if mark in defs:
                 entry = defs[mark]
-                if not entry.get("href"):
+                href = entry.get("href") or (
+                    internal_href(entry) if entry.get("_type") == "internalLink" else None)
+                if not href:
                     raise ValueError(f"需要核对文章注释 {entry.get('_type')}。")
-                word = f"[{word}]({link(entry['href'], base)})"
+                word = f"[{word}]({link(href, base)})"
             elif mark in ("strong", "em", "strike-through"):
                 sign = {"strong": "**", "em": "*", "strike-through": "~~"}[mark]
                 word = sign + word + sign
