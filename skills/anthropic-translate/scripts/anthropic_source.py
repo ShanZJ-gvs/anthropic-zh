@@ -130,7 +130,11 @@ def link(url, base):
 
 
 def internal_href(entry):
-    # Sanity internalLink 注释没有 href，目标由 reference 的栏目和 slug 构成。
+    # Sanity internalLink 注释没有 href，目标由 reference 的栏目和 slug 构成，
+    # 或直接指向 fileAsset 中的文件。
+    asset = entry.get("fileAsset") or {}
+    if isinstance(asset.get("url"), str) and asset["url"].startswith("https://"):
+        return asset["url"]
     ref = entry.get("reference") or {}
     url = entry.get("linkedUrl") or ref.get("linkedUrl")
     slug = ref.get("slug")
