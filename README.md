@@ -104,6 +104,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2023-07-18 | 问题分解提升模型生成推理的忠实性 | [中文版](alignment/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning/zh.md) | [双语版](alignment/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning/bilingual.md) | [Anthropic](https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning) |
 | 2023-07-18 | 测量思维链推理的忠实性 | [中文版](alignment/measuring-faithfulness-in-chain-of-thought-reasoning/zh.md) | [双语版](alignment/measuring-faithfulness-in-chain-of-thought-reasoning/bilingual.md) | [Anthropic](https://www.anthropic.com/research/measuring-faithfulness-in-chain-of-thought-reasoning) |
 | 2022-12-19 | 用模型撰写的评测发现语言模型行为 | [中文版](alignment/discovering-language-model-behaviors-with-model-written-evaluations/zh.md) | [双语版](alignment/discovering-language-model-behaviors-with-model-written-evaluations/bilingual.md) | [Anthropic](https://www.anthropic.com/research/discovering-language-model-behaviors-with-model-written-evaluations) |
+| 2022-12-15 | Constitutional AI：以 AI 反馈实现无害性 | [中文版](alignment/constitutional-ai-harmlessness-from-ai-feedback/zh.md) | [双语版](alignment/constitutional-ai-harmlessness-from-ai-feedback/bilingual.md) | [Anthropic](https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback) |
 
 ## Science
 

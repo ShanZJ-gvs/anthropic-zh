@@ -268,6 +268,11 @@
         "target": "基于人类反馈的强化学习",
         "note": "Reinforcement Learning from Human Feedback 的缩写，首次出现时括注 RLHF，后文可直接用缩写。"
       },
+      "RLAIF": {
+        "rule": "译法",
+        "target": "基于 AI 反馈的强化学习",
+        "note": "Reinforcement Learning from AI Feedback 的缩写，首次出现时括注 RLAIF，后文可直接用缩写。"
+      },
       "specification gaming": {
         "rule": "译法",
         "target": "钻规则的空子",
