@@ -99,6 +99,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2024-01-14 | 潜伏 Agent：训练出经过安全训练后仍会欺骗的 LLM | [中文版](alignment/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training/zh.md) | [双语版](alignment/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training/bilingual.md) | [Anthropic](https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training) |
 | 2023-10-24 | Constitutional AI 的具体原则与通用原则 | [中文版](alignment/specific-versus-general-principles-for-constitutional-ai/zh.md) | [双语版](alignment/specific-versus-general-principles-for-constitutional-ai/bilingual.md) | [Anthropic](https://www.anthropic.com/research/specific-versus-general-principles-for-constitutional-ai) |
 | 2023-10-23 | 初探语言模型中的谄媚行为 | [中文版](alignment/towards-understanding-sycophancy-in-language-models/zh.md) | [双语版](alignment/towards-understanding-sycophancy-in-language-models/bilingual.md) | [Anthropic](https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models) |
+| 2023-08-08 | 用影响函数研究大语言模型的泛化 | [中文版](alignment/studying-large-language-model-generalization-with-influence-functions/zh.md) | [双语版](alignment/studying-large-language-model-generalization-with-influence-functions/bilingual.md) | [Anthropic](https://www.anthropic.com/research/studying-large-language-model-generalization-with-influence-functions) |
 
 ## Science
 

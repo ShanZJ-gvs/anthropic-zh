@@ -185,6 +185,11 @@
         "target": "残差流",
         "note": "Transformer 各层通过残差连接传递并逐步更新的向量表示。"
       },
+      "influence function": {
+        "rule": "译法",
+        "target": "影响函数",
+        "note": "量化单个训练样本对模型参数与输出影响的统计学方法，需计算逆 Hessian 向量积（IHVP）。"
+      },
       "character training": {
         "rule": "译法",
         "target": "品格训练",
