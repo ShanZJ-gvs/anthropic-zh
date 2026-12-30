@@ -255,7 +255,7 @@ def check(doc, zh):
 
 
 def quote(text):
-    return "\n".join("> " + line for line in text.splitlines())
+    return "\n".join(("> " + line if line else ">") for line in text.splitlines())
 
 
 def markdown(doc, zh, bilingual, private_draft=False):
