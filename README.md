@@ -96,6 +96,7 @@ python3 -B skills/anthropic-translate/scripts/translate.py list
 | 2024-06-08 | Claude 的品格 | [中文版](alignment/claude-character/zh.md) | [双语版](alignment/claude-character/bilingual.md) | [Anthropic](https://www.anthropic.com/research/claude-character) |
 | 2024-04-23 | 简单的探针就能识别潜伏 Agent | [中文版](alignment/probes-catch-sleeper-agents/zh.md) | [双语版](alignment/probes-catch-sleeper-agents/bilingual.md) | [Anthropic](https://www.anthropic.com/research/probes-catch-sleeper-agents) |
 | 2024-04-02 | 多示例越狱 | [中文版](alignment/many-shot-jailbreaking/zh.md) | [双语版](alignment/many-shot-jailbreaking/bilingual.md) | [Anthropic](https://www.anthropic.com/research/many-shot-jailbreaking) |
+| 2024-01-14 | 潜伏 Agent：训练出经过安全训练后仍会欺骗的 LLM | [中文版](alignment/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training/zh.md) | [双语版](alignment/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training/bilingual.md) | [Anthropic](https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training) |
 
 ## Science
 
