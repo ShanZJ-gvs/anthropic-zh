@@ -190,6 +190,21 @@
         "target": "影响函数",
         "note": "量化单个训练样本对模型参数与输出影响的统计学方法，需计算逆 Hessian 向量积（IHVP）。"
       },
+      "mechanistic interpretability": {
+        "rule": "译法",
+        "target": "机制可解释性",
+        "note": "自下而上理解模型内部计算的可解释性分支，研究神经元、回路等底层机制。"
+      },
+      "induction heads": {
+        "rule": "译法",
+        "target": "归纳头",
+        "note": "Transformer 中负责上下文学习与模式补全的注意力头。"
+      },
+      "generalization": {
+        "rule": "译法",
+        "target": "泛化",
+        "note": "模型将训练中学到的模式应用到训练分布之外输入的行为。"
+      },
       "character training": {
         "rule": "译法",
         "target": "品格训练",
@@ -270,6 +285,11 @@
       }
     },
     "评测统计": {
+      "counterfactual": {
+        "rule": "译法",
+        "target": "反事实",
+        "note": "统计推断中假设某一条件不同时会发生什么的设问方式，如影响函数中的训练样本增删。"
+      },
       "power law": {
         "rule": "译法",
         "target": "幂律",
